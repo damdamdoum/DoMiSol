@@ -42,12 +42,13 @@ button:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
 .round:active{transform:scale(.93)}
 .round svg{width:26px;height:26px}
 .round[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.bar{display:flex;align-items:center;gap:12px}
+.bar{display:flex;align-items:center;gap:10px}
+.bar .round{width:46px;height:46px}.bar .round svg{width:24px;height:24px}
 .dots{flex:1;display:flex;justify-content:center;align-items:center;gap:8px}
 .dots i{width:14px;height:14px;border-radius:99px;background:var(--mute);transition:width .2s}
 .dots i.done{background:var(--good)}
 .dots i.now{background:var(--ink);width:30px}
-.dots.many{gap:5px}.dots.many i{width:10px;height:10px}.dots.many i.now{width:20px}
+.dots.many{gap:4px}.dots.many i{width:8px;height:8px}.dots.many i.now{width:16px}
 
 h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,10vw,50px);line-height:1;letter-spacing:-.01em;text-wrap:balance}
 h1 span:nth-child(1){color:#e63946} h1 span:nth-child(2){color:#e8590c} h1 span:nth-child(3){color:#6c5ce7}
@@ -561,11 +562,12 @@ function startGame(id,level){
 }
 function shell(promptHTML,spoken){
   const t=T();
-  app.innerHTML=`<div class="bar"><button class="round" id="home" aria-label="${t.home}">${ICON.home}</button>
+  app.innerHTML=`<div class="bar"><button class="round" id="home" aria-label="${t.home}">${ICON.home}</button><button class="round" id="restart" aria-label="${t.replay}">${ICON.replay}</button>
     <div class="dots${G.total>8?" many":""}">${Array.from({length:G.total},(_,i)=>`<i class="${i<G.q?"done":i===G.q?"now":""}"></i>`).join("")}</div>
     <button class="round" id="speak" aria-label="${t.hear}">${ICON.speak}</button></div>
    <p class="prompt"><span>${promptHTML}</span></p><div class="card stage" id="stage"></div><div class="answers" id="answers"></div>`;
   app.querySelector("#home").onclick=()=>{stopVoice();home()};
+  app.querySelector("#restart").onclick=()=>{const g=G;if(!g)return;stopVoice();if(ac)hush(ac.currentTime);startGame(g.id,g.level)}; // the whole level again, from the first question
   app.querySelector("#speak").onclick=()=>{if(!G)return;if(!G.soundOnly)say(spoken);if(G.rehear)G.rehear()};
   return {stage:app.querySelector("#stage"),answers:app.querySelector("#answers")};
 }
