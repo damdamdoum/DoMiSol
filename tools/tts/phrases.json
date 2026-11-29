@@ -25,20 +25,12 @@
    "text": "Play this on your piano. I am listening!"
   },
   {
-   "id": "pHilo",
-   "text": "Listen! Does the second sound go up or down?"
-  },
-  {
    "id": "pEcho",
    "text": "Listen, then tap the same rhythm!"
   },
   {
    "id": "pRead",
    "text": "Tap this rhythm!"
-  },
-  {
-   "id": "pWalk",
-   "text": "Tap along with the beat to help the bird walk!"
   },
   {
    "id": "pSongs",
@@ -59,14 +51,6 @@
   {
    "id": "done",
    "text": "Well done!"
-  },
-  {
-   "id": "upSay",
-   "text": "It goes up!"
-  },
-  {
-   "id": "downSay",
-   "text": "It goes down!"
   },
   {
    "id": "doneNew",
@@ -183,20 +167,12 @@
    "text": "Spela det här på ditt piano. Jag lyssnar!"
   },
   {
-   "id": "pHilo",
-   "text": "Lyssna! Går den andra tonen upp eller ner?"
-  },
-  {
    "id": "pEcho",
    "text": "Lyssna, och tryck sedan samma rytm!"
   },
   {
    "id": "pRead",
    "text": "Tryck den här rytmen!"
-  },
-  {
-   "id": "pWalk",
-   "text": "Tryck i takt så att fågeln kan gå!"
   },
   {
    "id": "pSongs",
@@ -217,14 +193,6 @@
   {
    "id": "done",
    "text": "Bra gjort!"
-  },
-  {
-   "id": "upSay",
-   "text": "Den går upp!"
-  },
-  {
-   "id": "downSay",
-   "text": "Den går ner!"
   },
   {
    "id": "doneNew",
@@ -341,20 +309,12 @@
    "text": "Joue ceci sur ton piano. Je t'écoute !"
   },
   {
-   "id": "pHilo",
-   "text": "Écoute ! Le deuxième son monte ou descend ?"
-  },
-  {
    "id": "pEcho",
    "text": "Écoute, puis tape le même rythme !"
   },
   {
    "id": "pRead",
    "text": "Tape ce rythme !"
-  },
-  {
-   "id": "pWalk",
-   "text": "Tape en rythme pour faire marcher l'oiseau !"
   },
   {
    "id": "pSongs",
@@ -375,14 +335,6 @@
   {
    "id": "done",
    "text": "Bien joué !"
-  },
-  {
-   "id": "upSay",
-   "text": "Le son monte !"
-  },
-  {
-   "id": "downSay",
-   "text": "Le son descend !"
   },
   {
    "id": "doneNew",
@@ -499,20 +451,12 @@
    "text": "Suona questo sul tuo pianoforte. Ti ascolto!"
   },
   {
-   "id": "pHilo",
-   "text": "Ascolta! Il secondo suono sale o scende?"
-  },
-  {
    "id": "pEcho",
    "text": "Ascolta, poi batti lo stesso ritmo!"
   },
   {
    "id": "pRead",
    "text": "Batti questo ritmo!"
-  },
-  {
-   "id": "pWalk",
-   "text": "Batti a tempo per far camminare l'uccellino!"
   },
   {
    "id": "pSongs",
@@ -533,14 +477,6 @@
   {
    "id": "done",
    "text": "Ben fatto!"
-  },
-  {
-   "id": "upSay",
-   "text": "Il suono sale!"
-  },
-  {
-   "id": "downSay",
-   "text": "Il suono scende!"
   },
   {
    "id": "doneNew",

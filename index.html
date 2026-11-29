@@ -226,7 +226,7 @@ const NOTE_NAMES={en:["DO","RE","MI","FA","SOL","LA","SI"],sv:["DO","RE","MI","F
 const NOTE_SPOKEN={en:["doh","ray","mee","fah","sole","lah","see"],sv:["do","re","mi","fa","sol","la","si"],fr:["do","ré","mi","fa","sol","la","si"],it:["do","re","mi","fa","sol","la","si"]};
 /* Recorded voice clips live in voice/<language>/<id>.mp3 (made by tools/tts); the device voice is the fallback. */
 const CLIP_LANGS=["en","sv","fr","it"];
-const VOICE_KEYS=["pick","gclef","fclef","pName","pKeys2","pPiano","pHilo","pEcho","pRead","pWalk","pSongs","good","again","turn","done","upSay","downSay"];
+const VOICE_KEYS=["pick","gclef","fclef","pName","pKeys2","pPiano","pEcho","pRead","pSongs","good","again","turn","done"];
 const TTS={en:"en-US",sv:"sv-SE",fr:"fr-FR",it:"it-IT"};
 const NOVOICE={en:"This device has no English voice, so instructions are shown as text only.",sv:"Den här enheten saknar svensk röst, så instruktionerna visas bara som text.",fr:"Cet appareil n'a pas de voix française : les consignes s'affichent seulement en texte.",it:"Questo dispositivo non ha una voce italiana: le istruzioni appaiono solo come testo."};
 const L={
@@ -256,7 +256,7 @@ const L={
   who:"Chi gioca?",player:"Giocatore",addPlayer:"Nuovo giocatore",delPlayer:"Rimuovi questo giocatore",del2:"Tocca di nuovo per rimuovere",pname:"Nome",reset:"Cancella i progressi",reset2:"Tocca di nuovo per cancellare",close:"Fatto",home:"Inizio",replay:"Gioca ancora",next:"Livello successivo",hear:"Ascolta",slower:"Più lento",faster:"Più veloce"}
 };
 const GAMES=[
- {id:"echo",color:"var(--coral)",max:5},{id:"read",color:"#e8590c",max:5},{id:"walk",color:"#b7791f",max:4},{id:"hilo",color:"var(--teal)",max:4},
+ {id:"echo",color:"var(--coral)",max:5},{id:"read",color:"#e8590c",max:5},
  {id:"place",color:"var(--violet)",max:5,clef:1},{id:"nameit",color:"var(--sky)",max:5,clef:1},{id:"keys",color:"#2a9d5c",max:6,clef:1},{id:"piano",color:"#d6498f",max:5,clef:1},{id:"songs",color:"#3d5a80",max:18,clef:1}];
 /* A note is a "step": 0 = middle DO, 1 = RE above it, -1 = SI below it. base = step drawn at staff position 0. */
 const CLEF={
@@ -451,8 +451,6 @@ const MINI_KB=`<rect x="8" y="22" width="60" height="34" rx="4" fill="#fff" stro
 const TILE_ART={
  echo:`<svg viewBox="0 0 76 60"><ellipse cx="38" cy="22" rx="26" ry="10" fill="#fff" stroke="#232046" stroke-width="4"/><path d="M12 22v20c0 6 12 10 26 10s26-4 26-10V22" fill="none" stroke="#232046" stroke-width="4"/><path d="M12 24l13 26 13-26 13 26 13-26" fill="none" stroke="#fff" stroke-width="3"/></svg>`,
  read:`<svg viewBox="0 0 76 60" fill="#fff" stroke="#fff" stroke-linecap="round"><ellipse cx="14" cy="46" rx="8" ry="6"/><path d="M21 44V12" stroke-width="3.5"/><ellipse cx="40" cy="46" rx="8" ry="6"/><ellipse cx="62" cy="46" rx="8" ry="6"/><path d="M47 44V13M69 44V13" stroke-width="3.5"/><path d="M47 14h22" stroke-width="7"/></svg>`,
- walk:`<svg viewBox="0 0 76 60"><circle cx="10" cy="48" r="6" fill="#fff"/><circle cx="28" cy="48" r="6" fill="#fff"/><circle cx="46" cy="48" r="6" fill="#fff" opacity=".5"/><circle cx="64" cy="48" r="6" fill="#fff" opacity=".5"/><ellipse cx="30" cy="22" rx="16" ry="14" fill="#fff" stroke="#232046" stroke-width="3.5"/><circle cx="25" cy="19" r="2.5" fill="#232046"/><circle cx="36" cy="19" r="2.5" fill="#232046"/><path d="M27 24h7l-3.500 5z" fill="#ff9d1c" stroke="#232046" stroke-width="2" stroke-linejoin="round"/></svg>`,
- hilo:`<svg viewBox="0 0 76 60"><circle cx="20" cy="40" r="10" fill="#fff" stroke="#232046" stroke-width="3.5"/><circle cx="54" cy="18" r="10" fill="#ffd23f" stroke="#232046" stroke-width="3.5"/><path d="M30 46q16 4 22-10m0 0-7 3m7-3 2 7" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
  place:`<svg viewBox="0 0 76 60"><path d="M4 22h68M4 38h68M4 54h68" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="38" cy="38" rx="11" ry="8" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 4"/><ellipse cx="46" cy="14" rx="11" ry="8" fill="#ffd23f" stroke="#232046" stroke-width="3.5"/><path d="M42 24l-3 7m0 0-4-3m4 3 4-1" stroke="#232046" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
  nameit:`<svg viewBox="0 0 76 60"><path d="M4 14h40M4 30h40M4 46h40" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="24" cy="30" rx="11" ry="8" fill="#ffd23f" stroke="#232046" stroke-width="3.5"/><text x="60" y="44" font-family="Fredoka,sans-serif" font-weight="700" font-size="40" fill="#fff" text-anchor="middle">?</text></svg>`,
  keys:`<svg viewBox="0 0 76 60">${MINI_KB}<rect x="38" y="41" width="15" height="15" fill="#ffd23f" stroke="#232046" stroke-width="3"/></svg>`,
@@ -515,7 +513,7 @@ function levels(id){
 /* ---------- players ---------- */
 function players(){
   const t=T(),d=document.createElement("div");d.className="sheet";
-  const stars=p=>Object.values(p.games||{}).reduce((a,g)=>a+starsWon(g),0);
+  const stars=p=>Object.entries(p.games||{}).reduce((a,[k,g])=>a+(GAMES.some(d=>d.id===k.replace("_f",""))?starsWon(g):0),0);
   d.innerHTML=`<div class="card"><h2>${t.who}</h2>
    <div class="plist">${S.profiles.map((p,i)=>`<button class="pbtn" data-p="${i}" aria-pressed="${i===S.cur}">${birdFor(p)}<span>${esc(playerName(p,i))}</span><small>★ ${stars(p)}</small></button>`).join("")}
      ${S.profiles.length<6?`<button class="pbtn add" id="padd"><b>+</b><span>${t.addPlayer}</span></button>`:""}</div>
@@ -551,7 +549,7 @@ function shell(promptHTML,spoken){
 }
 function nextQ(){
   if(!G)return;if(G.q>=G.total)return finish();G.rehear=null;G.soundOnly=false;
-  ({echo:()=>qRhythm(false),read:()=>qRhythm(true),walk:qWalk,hilo:qHilo,place:qPlace,nameit:qName,keys:qKeys,piano:qPiano,songs:qSongs})[G.id]();
+  ({echo:()=>qRhythm(false),read:()=>qRhythm(true),place:qPlace,nameit:qName,keys:qKeys,piano:qPiano,songs:qSongs})[G.id]();
 }
 async function right(delay=1300){const g=G;g.locked=true;jingle(true);await wait(delay);if(g!==G)return;g.q++;g.locked=false;nextQ()}
 function wrong(elm,quiet){G.mistakes++;if(!quiet)jingle(false);if(elm){elm.classList.remove("shake");void elm.getBoundingClientRect();elm.classList.add("shake")}}
@@ -783,27 +781,6 @@ function qSongs(){
   if(q===0)demo(say(t.pSongs));else yourTurn(true);
 }
 
-/* ---------- game: up or down ---------- */
-function qHilo(){
-  const t=T(),g=G,q=g.q,r=[[5,7],[3,4],[2,2],[1,1]][g.level-1],d=r[0]+Math.floor(Math.random()*(r[1]-r[0]+1));
-  const up=Math.random()<.5,a=(up?0:d)+Math.floor(Math.random()*(10-d)),b=up?a+d:a-d;
-  const ui=shell(t.pHilo,t.pHilo);g.soundOnly=true;
-  ui.stage.innerHTML=`<div class="duo"><div>${ICON.bird}1</div><div>${ICON.bird}2</div></div>`;
-  const birds=[...ui.stage.querySelectorAll(".bird")],alive=()=>g===G&&g.q===q&&birds[0].isConnected;
-  const play=()=>{if(!alive())return;tone(a,0,.9);tone(b,1,1.2);rehop(birds[0]);setTimeout(()=>alive()&&rehop(birds[1]),1000)};
-  g.rehear=play;
-  (q===0?say(t.pHilo):wait(400)).then(play);
-  [[true,t.up,ICON.up,"var(--sky)"],[false,t.down,ICON.down,"var(--violet)"]].forEach(([isUp,label,icon,bg])=>{
-    const btn=document.createElement("button");btn.className="big wide";btn.style.background=bg;btn.innerHTML=icon+`<span>${label}</span>`;
-    btn.onclick=()=>{
-      if(g.locked)return;
-      if(isUp===up){birds[1].parentNode.style.transform=`translateY(${up?-44:44}px)`;sayLater(isUp?t.upSay:t.downSay,600);right(2200)}
-      else{btn.disabled=true;wrong(ui.stage.firstChild)}
-    };
-    ui.answers.appendChild(btn);
-  });
-}
-
 /* ---------- games: echo the rhythm / read the rhythm ---------- */
 const TEMPOS=[920,770,640,540,450]; // ms per beat, slow to fast; S.tempo picks one
 const BARS_A=[[1,1,1,1],[1,1,2],[2,1,1],[2,2],[1,2,1]];
@@ -882,58 +859,6 @@ function qRhythm(read){
     clearTimeout(endTimer);endTimer=setTimeout(judge,taps.length>=pat.length?520:2600);
   });
   g.rehear=()=>{if(mode==="tap"){clearTimeout(endTimer);listen(wait(1800))}};syncTempo();listen(q===0?say(prompt):wait(200));
-}
-
-/* ---------- game: walk the beat ---------- */
-function qWalk(){
-  const t=T(),g=G,q=g.q,lv=g.level,N=8,stops=lv>=3,tol=lv%2?.28:.22;
-  const period=lv%2?700:pick([560,700,860].filter(p=>p!==g.last));g.last=period;
-  const ui=shell(t.pWalk,t.pWalk);ui.stage.classList.add("echo");
-  ui.stage.innerHTML=`<div class="path">${"<i></i>".repeat(N)}</div><button class="drum" id="drum" disabled aria-label="drum"></button>`;
-  ui.answers.innerHTML=`${ICON.bird}<div class="phase" id="phase"></div>`;
-  const stones=[...ui.stage.querySelectorAll(".path i")],drumB=ui.stage.querySelector("#drum"),phase=ui.answers.querySelector("#phase"),waiting=ui.answers.querySelector(".bird");
-  let taps=[],fails=0,mode="wait",idle=0,loop=0;
-  const alive=()=>g===G&&g.q===q&&drumB.isConnected;
-  function startBeat(count){
-    const id=++loop,t0=performance.now()+80;let k=0;
-    const step=()=>{
-      if(id!==loop||!alive())return;tone(0,0,.45,true);rehop(waiting);drumB.classList.add("pulse");setTimeout(()=>drumB.classList.remove("pulse"),130);
-      if(++k<count)setTimeout(step,Math.max(0,t0+k*period-performance.now()));
-    };
-    setTimeout(step,80);
-  }
-  async function go(pre){
-    mode="listen";drumB.disabled=true;taps=[];loop++;clearTimeout(idle);
-    stones.forEach(s=>{s.className="";s.innerHTML=""});waiting.style.visibility="";
-    phase.innerHTML=ICON.ear+`<span>${t.listen}</span>`;
-    await pre;await wait(400);if(!alive())return;
-    startBeat(stops?4:60);
-    await wait(80+3.5*period);if(!alive())return;
-    mode="tap";drumB.disabled=false;phase.innerHTML=ICON.hand+`<span>${stops?t.keepGoing:t.turn}</span>`;
-    idle=setTimeout(()=>fail(),period*8);
-  }
-  function fail(){
-    if(!alive()||mode==="judge")return;mode="judge";drumB.disabled=true;loop++;clearTimeout(idle);
-    fails++;wrong(ui.stage.querySelector(".path"));
-    if(fails>=3){g.locked=true;setTimeout(()=>{if(g===G){g.locked=false;g.q++;nextQ()}},1100)}
-    else go(say(t.again));
-  }
-  function judge(){
-    const gaps=taps.slice(1).map((x,i)=>x-taps[i]),mid=gaps.slice().sort((a,b)=>a-b)[Math.floor(gaps.length/2)];
-    // with the beat playing, compare with the beat; once it has stopped, the child's own pace must stay steady and close to it
-    const ref=stops?mid:period,ok=Math.abs(mid-period)<=.25*period&&gaps.filter(x=>Math.abs(x-ref)>tol*ref).length<=1;
-    if(!ok)return fail();
-    mode="judge";drumB.disabled=true;loop++;clearTimeout(idle);sayLater(t.good,500);right(1600);
-  }
-  drumB.addEventListener("pointerdown",e=>{
-    e.preventDefault();if(mode!=="tap")return;
-    holdTone(e,4,2,true);drumB.classList.add("hit");setTimeout(()=>drumB.classList.remove("hit"),90);
-    taps.push(performance.now());const i=taps.length-1;
-    waiting.style.visibility="hidden";if(i>0)stones[i-1].innerHTML="";stones[i].className="done";stones[i].innerHTML=ICON.bird;
-    clearTimeout(idle);
-    if(taps.length>=N)judge();else idle=setTimeout(()=>fail(),Math.max(2200,period*3));
-  });
-  go(q===0?say(t.pWalk):wait(200));
 }
 
 /* ---------- install / offline (only where the browser allows it) ---------- */
