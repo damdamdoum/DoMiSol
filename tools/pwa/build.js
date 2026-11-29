@@ -81,7 +81,7 @@ const version = hash.digest("hex").slice(0, 10);
 fs.writeFileSync(path.join(root, "sw.js"), `// Written by tools/pwa/build.js. Keeps a copy of the whole app on the device so it works offline.
 const CACHE = "domisol-${version}";
 const FILES = ${JSON.stringify(list)};
-self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
+self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== "domisol-fonts").map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
