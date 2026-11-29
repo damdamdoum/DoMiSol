@@ -208,6 +208,8 @@ i.beat{height:30px;min-width:0;border-radius:99px;background:linear-gradient(90d
 .opt.done{background:var(--good);color:#fff;align-self:flex-end;padding:12px 28px;box-shadow:var(--edge)}
 .warn{margin-top:8px;font-size:15px;color:#c62828}
 .credit{font-size:13px;opacity:.6}
+#updbox{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#updbox[hidden]{display:none}
+.opt[disabled]{opacity:.7}
 .voices{margin-top:10px}.voices .opt{font-size:14px;padding:7px 12px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-height:620px){.tile svg{height:34px}.big{min-height:62px}.bird{width:60px;height:60px}}
@@ -231,25 +233,25 @@ const L={
   pPlace:"Put {n} on the staff!",pName:"Which note is this?",pKeys:"Find {n} on the piano!",pKeys2:"Find this note on the piano!",songs:"Play a song",pSongs:"Listen, then play the song!",mic:"Microphone",noMic:"I cannot hear the piano. Play, then tap the button.",pPiano:"Play this on your piano. I am listening!",didIt:"I did it!",
   good:"Great!",again:"Try again!",listen:"Listen",turn:"Your turn!",thatIs:"That one is {n}.",gclef:"G clef",fclef:"F clef",
   done:"Well done!",newLevel:"New level!",level:"Level",parents:"For parents",lang:"Language",voice:"Voice",on:"On",off:"Off",
-  who:"Who is playing?",player:"Player",addPlayer:"New player",delPlayer:"Remove this player",del2:"Tap again to remove",pname:"Name",reset:"Erase progress",reset2:"Tap again to erase",close:"Done",home:"Home",replay:"Play again",next:"Next level",hear:"Hear it",slower:"Slower",faster:"Faster"},
+  who:"Who is playing?",player:"Player",addPlayer:"New player",delPlayer:"Remove this player",del2:"Tap again to remove",pname:"Name",reset:"Erase progress",reset2:"Tap again to erase",close:"Done",home:"Home",replay:"Play again",next:"Next level",hear:"Hear it",slower:"Slower",faster:"Faster",update:"Check for updates",checking:"Checking…",upToDate:"You have the latest version",updating:"Updating…",noNet:"No connection. Try again later.",version:"Version"},
  sv:{name:"Svenska",pick:"Välj ett spel!",echo:"Eka rytmen",read:"Läs rytmen",walk:"Gå i takt",pWalk:"Tryck i takt så att fågeln kan gå!",keepGoing:"Fortsätt!",hilo:"Upp eller ner?",place:"Placera noten",nameit:"Vad heter noten?",keys:"Hitta tangenten",piano:"På pianot",
   pEcho:"Lyssna, och tryck sedan samma rytm!",pRead:"Tryck den här rytmen!",pHilo:"Lyssna! Går den andra tonen upp eller ner?",up:"Upp",down:"Ner",upSay:"Den går upp!",downSay:"Den går ner!",
   pPlace:"Sätt {n} på notraderna!",pName:"Vilken not är det?",pKeys:"Hitta {n} på pianot!",pKeys2:"Hitta den här noten på pianot!",songs:"Spela en sång",pSongs:"Lyssna, och spela sedan sången!",mic:"Mikrofon",noMic:"Jag hör inte pianot. Spela, och tryck sedan på knappen.",pPiano:"Spela det här på ditt piano. Jag lyssnar!",didIt:"Klart!",
   good:"Bra jobbat!",again:"Försök igen!",listen:"Lyssna",turn:"Din tur!",thatIs:"Det där är {n}.",gclef:"G-klav",fclef:"F-klav",
   done:"Bra gjort!",newLevel:"Ny nivå!",level:"Nivå",parents:"För föräldrar",lang:"Språk",voice:"Röst",on:"På",off:"Av",
-  who:"Vem spelar?",player:"Spelare",addPlayer:"Ny spelare",delPlayer:"Ta bort spelaren",del2:"Tryck igen för att ta bort",pname:"Namn",reset:"Radera framsteg",reset2:"Tryck igen för att radera",close:"Klar",home:"Hem",replay:"Spela igen",next:"Nästa nivå",hear:"Lyssna",slower:"Långsammare",faster:"Snabbare"},
+  who:"Vem spelar?",player:"Spelare",addPlayer:"Ny spelare",delPlayer:"Ta bort spelaren",del2:"Tryck igen för att ta bort",pname:"Namn",reset:"Radera framsteg",reset2:"Tryck igen för att radera",close:"Klar",home:"Hem",replay:"Spela igen",next:"Nästa nivå",hear:"Lyssna",slower:"Långsammare",faster:"Snabbare",update:"Sök efter uppdateringar",checking:"Söker…",upToDate:"Du har den senaste versionen",updating:"Uppdaterar…",noNet:"Ingen anslutning. Försök igen senare.",version:"Version"},
  fr:{name:"Français",pick:"Choisis un jeu !",echo:"L'écho du rythme",read:"Lis le rythme",walk:"Marche en rythme",pWalk:"Tape en rythme pour faire marcher l'oiseau !",keepGoing:"Continue !",hilo:"Monte ou descend ?",place:"Place la note",nameit:"Nomme la note",keys:"Trouve la touche",piano:"Au piano",
   pEcho:"Écoute, puis tape le même rythme !",pRead:"Tape ce rythme !",pHilo:"Écoute ! Le deuxième son monte ou descend ?",up:"Monte",down:"Descend",upSay:"Le son monte !",downSay:"Le son descend !",
   pPlace:"Pose {n} sur la portée !",pName:"Quelle est cette note ?",pKeys:"Trouve {n} sur le piano !",pKeys2:"Trouve cette note sur le piano !",songs:"Joue une chanson",pSongs:"Écoute, puis joue la chanson !",mic:"Microphone",noMic:"Je n'entends pas le piano. Joue, puis touche le bouton.",pPiano:"Joue ceci sur ton piano. Je t'écoute !",didIt:"C'est fait !",
   good:"Bravo !",again:"Essaie encore !",listen:"Écoute",turn:"C'est à toi !",thatIs:"Ça, c'est {n}.",gclef:"Clé de sol",fclef:"Clé de fa",
   done:"Bien joué !",newLevel:"Nouveau niveau !",level:"Niveau",parents:"Pour les parents",lang:"Langue",voice:"Voix",on:"Oui",off:"Non",
-  who:"Qui joue ?",player:"Joueur",addPlayer:"Nouveau joueur",delPlayer:"Supprimer ce joueur",del2:"Touche encore pour supprimer",pname:"Nom",reset:"Effacer la progression",reset2:"Touche encore pour effacer",close:"OK",home:"Accueil",replay:"Rejouer",next:"Niveau suivant",hear:"Écouter",slower:"Plus lent",faster:"Plus vite"},
+  who:"Qui joue ?",player:"Joueur",addPlayer:"Nouveau joueur",delPlayer:"Supprimer ce joueur",del2:"Touche encore pour supprimer",pname:"Nom",reset:"Effacer la progression",reset2:"Touche encore pour effacer",close:"OK",home:"Accueil",replay:"Rejouer",next:"Niveau suivant",hear:"Écouter",slower:"Plus lent",faster:"Plus vite",update:"Chercher une mise à jour",checking:"Recherche…",upToDate:"Tu as la dernière version",updating:"Mise à jour…",noNet:"Pas de connexion. Réessaie plus tard.",version:"Version"},
  it:{name:"Italiano",pick:"Scegli un gioco!",echo:"L'eco del ritmo",read:"Leggi il ritmo",walk:"Cammina a tempo",pWalk:"Batti a tempo per far camminare l'uccellino!",keepGoing:"Continua!",hilo:"Sale o scende?",place:"Metti la nota",nameit:"Che nota è?",keys:"Trova il tasto",piano:"Al pianoforte",
   pEcho:"Ascolta, poi batti lo stesso ritmo!",pRead:"Batti questo ritmo!",pHilo:"Ascolta! Il secondo suono sale o scende?",up:"Sale",down:"Scende",upSay:"Il suono sale!",downSay:"Il suono scende!",
   pPlace:"Metti {n} sul pentagramma!",pName:"Che nota è questa?",pKeys:"Trova {n} sul pianoforte!",pKeys2:"Trova questa nota sul pianoforte!",songs:"Suona una canzone",pSongs:"Ascolta, poi suona la canzone!",mic:"Microfono",noMic:"Non sento il pianoforte. Suona, poi tocca il pulsante.",pPiano:"Suona questo sul tuo pianoforte. Ti ascolto!",didIt:"Fatto!",
   good:"Ottimo!",again:"Riprova!",listen:"Ascolta",turn:"Tocca a te!",thatIs:"Quella è {n}.",gclef:"Chiave di sol",fclef:"Chiave di fa",
   done:"Ben fatto!",newLevel:"Nuovo livello!",level:"Livello",parents:"Per i genitori",lang:"Lingua",voice:"Voce",on:"Sì",off:"No",
-  who:"Chi gioca?",player:"Giocatore",addPlayer:"Nuovo giocatore",delPlayer:"Rimuovi questo giocatore",del2:"Tocca di nuovo per rimuovere",pname:"Nome",reset:"Cancella i progressi",reset2:"Tocca di nuovo per cancellare",close:"Fatto",home:"Inizio",replay:"Gioca ancora",next:"Livello successivo",hear:"Ascolta",slower:"Più lento",faster:"Più veloce"}
+  who:"Chi gioca?",player:"Giocatore",addPlayer:"Nuovo giocatore",delPlayer:"Rimuovi questo giocatore",del2:"Tocca di nuovo per rimuovere",pname:"Nome",reset:"Cancella i progressi",reset2:"Tocca di nuovo per cancellare",close:"Fatto",home:"Inizio",replay:"Gioca ancora",next:"Livello successivo",hear:"Ascolta",slower:"Più lento",faster:"Più veloce",update:"Cerca aggiornamenti",checking:"Ricerca…",upToDate:"Hai l'ultima versione",updating:"Aggiornamento…",noNet:"Nessuna connessione. Riprova più tardi.",version:"Versione"}
 };
 const GAMES=[
  {id:"echo",color:"var(--coral)",max:5},{id:"read",color:"#e8590c",max:5},
@@ -484,13 +486,25 @@ function parents(){
   d.innerHTML=`<div class="card"><h2>${t.parents}</h2>
    <div><h3>${t.lang}</h3><div class="opts">${Object.keys(L).map(k=>`<button class="opt" data-k="lang" data-v="${k}" aria-pressed="${S.lang===k}">${L[k].name}</button>`).join("")}</div></div>
    <div><h3>${t.voice}</h3>${tog("voice")}${vf.missing?`<p class="warn">${NOVOICE[S.lang]}</p>`:""}${vf.all.length>1?`<div class="opts voices">${vf.all.slice(0,8).map(v=>`<button class="opt" data-voice="${v.name.replace(/"/g,"&quot;")}" aria-pressed="${v===vf.voice}">${v.name.replace(/^(Microsoft|Google|Apple) /,"").replace(/ Online \(Natural\)/," ★").replace(/ - .*$/,"")}</button>`).join("")}</div>`:""}</div>
+   <div id="updbox" hidden><button class="opt" id="upd">${t.update}</button><p class="credit" id="ver"></p></div>
    <p class="credit">Piano: Salamander Grand Piano, Alexander Holm, CC BY 3.0</p>
    <button class="opt danger" id="reset">${t.reset}</button><button class="opt done" id="close">${t.close}</button></div>`;
   document.body.appendChild(d);
+  // the update button only exists where the app keeps an offline copy of itself (the installed web app)
+  try{navigator.serviceWorker.getRegistration().then(r=>{if(!r)return;d.querySelector("#updbox").hidden=false;
+    return caches.keys().then(ks=>{const k=ks.filter(x=>x.startsWith("domisol-")&&x!=="domisol-fonts").pop();if(k)d.querySelector("#ver").textContent=t.version+" "+k.slice(8)})}).catch(()=>{})}catch(e){}
   const shut=()=>{d.remove();home()};
   d.onclick=e=>{
     const b=e.target.closest("button");if(!b){if(e.target===d)shut();return}
     if(b.id==="close")return shut();
+    if(b.id==="upd"){
+      b.disabled=true;b.textContent=t.checking;
+      navigator.serviceWorker.getRegistration().then(r=>r.update().then(()=>{
+        if(r.installing||r.waiting)b.textContent=t.updating; // the page reloads by itself when the new version is ready
+        else{b.textContent=t.upToDate;setTimeout(()=>{b.textContent=t.update;b.disabled=false},2500)}
+      })).catch(()=>{b.textContent=t.noNet;b.disabled=false});
+      return;
+    }
     if(b.id==="reset"){if(b.dataset.armed){S.games={};save();return shut()}b.dataset.armed=1;b.textContent=t.reset2;return}
     if(b.dataset.voice){S.voices=S.voices||{};S.voices[S.lang]=b.dataset.voice;save();d.remove();home();parents();say(t.pick);return}
     const v=b.dataset.v;S[b.dataset.k]=v==="true"?true:v==="false"?false:v;save();d.remove();home();parents();
