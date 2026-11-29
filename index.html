@@ -111,6 +111,17 @@ i.beat{height:32px;min-width:0;border-radius:99px;border:4px solid var(--ink);ba
 .mnotes{width:100%;display:block}
 .nt{color:var(--ink);stroke:currentColor;stroke-linecap:round}
 .nt.on{color:var(--coral)}.nt.mine{color:var(--teal)}
+.measure.rd{flex-direction:column;gap:5px}
+.time{display:flex;gap:3px;margin-left:6.5%;width:92%}
+.time i{flex:1;min-width:0;height:10px;border-radius:99px;background:rgba(35,32,70,.16);overflow:hidden}
+.time b{display:block;height:100%;width:0;background:var(--coral);border-radius:99px}
+.time.mine b{background:var(--teal)}
+.tempo{display:flex;align-items:center;gap:12px}
+.tempo button{width:50px;height:50px;border-radius:50%;border:4px solid var(--ink);background:#fff;font-size:24px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 0 var(--ink);padding:0}
+.tempo button[disabled]{opacity:.35}
+.tdots{display:flex;gap:6px}
+.tdots i{width:11px;height:11px;border-radius:50%;border:2.5px solid var(--ink)}
+.tdots i.on{background:var(--ink)}
 .phase{font-family:var(--display);font-size:24px;font-weight:600;display:flex;align-items:center;gap:10px}
 .phase svg{width:34px;height:34px}
 .drum{width:min(52vw,230px);aspect-ratio:1;border-radius:50%;border:6px solid var(--ink);background:radial-gradient(circle at 50% 45%,#fff 0 52%,#ffe9e9 53% 60%,var(--coral) 61%);
@@ -136,6 +147,21 @@ i.beat{height:32px;min-width:0;border-radius:99px;border:4px solid var(--ink);ba
 .kb{width:100%;max-width:460px;display:block}
 .kb .key{fill:#fff;stroke:var(--ink);stroke-width:4;cursor:pointer}
 .kb .key.ok{fill:var(--good)}.kb .key.no{fill:var(--coral)}
+.kb .key.hint{fill:#ffd23f}.kb .key.on{fill:var(--coral)}
+.staff .note.got ellipse{fill:var(--teal)}.staff .note.on ellipse{fill:var(--coral)}
+.staff .note.hollow ellipse{fill:var(--paper)}.staff .note.hollow.got ellipse{stroke:var(--teal)}.staff .note.hollow.on ellipse{stroke:var(--coral)}
+.staff .note.nostem line{display:none}
+.staff .flag{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}.staff .dot{fill:var(--ink)}
+#sheet{width:100%;height:100%;min-height:0}
+.micb{position:absolute;top:8px;right:8px;width:46px;height:46px}.micb svg{width:24px;height:24px}
+.micb[aria-pressed=true]{background:var(--teal);color:#fff}.micb[aria-pressed=false]{opacity:.55}
+.micnote{position:absolute;bottom:6px;left:10px;right:10px;text-align:center;font-size:13px;font-weight:800}
+.barsrow{position:absolute;bottom:9px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.barsrow i{width:26px;height:8px;border-radius:99px;background:rgba(35,32,70,.16)}.barsrow i.now{background:var(--ink)}.barsrow i.done{background:var(--teal)}
+.lgrid.s3{grid-template-columns:repeat(3,1fr);gap:10px}.s3 .lvl .mini svg{width:23px;height:23px}.s3 .lvl b{font-size:40px;height:42px}
+.lsong{grid-column:1/-1;font-family:var(--display);font-size:20px;margin-top:4px}
+.tile.full{grid-column:1/-1}
+.hero{min-height:150px}
 .kb .blk{fill:var(--ink);pointer-events:none}
 
 /* finish */
@@ -196,38 +222,38 @@ const NOTE_NAMES={en:["DO","RE","MI","FA","SOL","LA","SI"],sv:["DO","RE","MI","F
 const NOTE_SPOKEN={en:["doh","ray","mee","fah","sole","lah","see"],sv:["do","re","mi","fa","sol","la","si"],fr:["do","ré","mi","fa","sol","la","si"],it:["do","re","mi","fa","sol","la","si"]};
 /* Recorded voice clips live in voice/<language>/<id>.mp3 (made by tools/tts); the device voice is the fallback. */
 const CLIP_LANGS=["en","sv","fr","it"];
-const VOICE_KEYS=["pick","gclef","fclef","pName","pKeys2","pPiano","pHilo","pEcho","pRead","pWalk","good","again","turn","done","upSay","downSay"];
+const VOICE_KEYS=["pick","gclef","fclef","pName","pKeys2","pPiano","pHilo","pEcho","pRead","pWalk","pSongs","good","again","turn","done","upSay","downSay"];
 const TTS={en:"en-US",sv:"sv-SE",fr:"fr-FR",it:"it-IT"};
 const NOVOICE={en:"This device has no English voice, so instructions are shown as text only.",sv:"Den här enheten saknar svensk röst, så instruktionerna visas bara som text.",fr:"Cet appareil n'a pas de voix française : les consignes s'affichent seulement en texte.",it:"Questo dispositivo non ha una voce italiana: le istruzioni appaiono solo come testo."};
 const L={
  en:{name:"English",pick:"Pick a game!",echo:"Echo the rhythm",read:"Read the rhythm",walk:"Walk the beat",pWalk:"Tap along with the beat to help the bird walk!",keepGoing:"Keep going!",hilo:"Up or down?",place:"Place the note",nameit:"Name the note",keys:"Find the key",piano:"On your piano",
   pEcho:"Listen, then tap the same rhythm!",pRead:"Tap this rhythm!",pHilo:"Listen! Does the second sound go up or down?",up:"Up",down:"Down",upSay:"It goes up!",downSay:"It goes down!",
-  pPlace:"Put {n} on the staff!",pName:"Which note is this?",pKeys:"Find {n} on the piano!",pKeys2:"Find this note on the piano!",pPiano:"Play this on your piano, then listen!",didIt:"I did it!",
+  pPlace:"Put {n} on the staff!",pName:"Which note is this?",pKeys:"Find {n} on the piano!",pKeys2:"Find this note on the piano!",songs:"Play a song",pSongs:"Listen, then play the song!",mic:"Microphone",noMic:"I cannot hear the piano. Play, then tap the button.",pPiano:"Play this on your piano. I am listening!",didIt:"I did it!",
   good:"Great!",again:"Try again!",listen:"Listen",turn:"Your turn!",thatIs:"That one is {n}.",gclef:"G clef",fclef:"F clef",
   done:"Well done!",newLevel:"New level!",level:"Level",parents:"For parents",lang:"Language",voice:"Voice",on:"On",off:"Off",
-  who:"Who is playing?",player:"Player",addPlayer:"New player",delPlayer:"Remove this player",del2:"Tap again to remove",pname:"Name",reset:"Erase progress",reset2:"Tap again to erase",close:"Done",home:"Home",replay:"Play again",next:"Next level",hear:"Hear it"},
+  who:"Who is playing?",player:"Player",addPlayer:"New player",delPlayer:"Remove this player",del2:"Tap again to remove",pname:"Name",reset:"Erase progress",reset2:"Tap again to erase",close:"Done",home:"Home",replay:"Play again",next:"Next level",hear:"Hear it",slower:"Slower",faster:"Faster"},
  sv:{name:"Svenska",pick:"Välj ett spel!",echo:"Eka rytmen",read:"Läs rytmen",walk:"Gå i takt",pWalk:"Tryck i takt så att fågeln kan gå!",keepGoing:"Fortsätt!",hilo:"Upp eller ner?",place:"Placera noten",nameit:"Vad heter noten?",keys:"Hitta tangenten",piano:"På pianot",
   pEcho:"Lyssna, och tryck sedan samma rytm!",pRead:"Tryck den här rytmen!",pHilo:"Lyssna! Går den andra tonen upp eller ner?",up:"Upp",down:"Ner",upSay:"Den går upp!",downSay:"Den går ner!",
-  pPlace:"Sätt {n} på notraderna!",pName:"Vilken not är det?",pKeys:"Hitta {n} på pianot!",pKeys2:"Hitta den här noten på pianot!",pPiano:"Spela det här på ditt piano, och lyssna sedan!",didIt:"Klart!",
+  pPlace:"Sätt {n} på notraderna!",pName:"Vilken not är det?",pKeys:"Hitta {n} på pianot!",pKeys2:"Hitta den här noten på pianot!",songs:"Spela en sång",pSongs:"Lyssna, och spela sedan sången!",mic:"Mikrofon",noMic:"Jag hör inte pianot. Spela, och tryck sedan på knappen.",pPiano:"Spela det här på ditt piano. Jag lyssnar!",didIt:"Klart!",
   good:"Bra jobbat!",again:"Försök igen!",listen:"Lyssna",turn:"Din tur!",thatIs:"Det där är {n}.",gclef:"G-klav",fclef:"F-klav",
   done:"Bra gjort!",newLevel:"Ny nivå!",level:"Nivå",parents:"För föräldrar",lang:"Språk",voice:"Röst",on:"På",off:"Av",
-  who:"Vem spelar?",player:"Spelare",addPlayer:"Ny spelare",delPlayer:"Ta bort spelaren",del2:"Tryck igen för att ta bort",pname:"Namn",reset:"Radera framsteg",reset2:"Tryck igen för att radera",close:"Klar",home:"Hem",replay:"Spela igen",next:"Nästa nivå",hear:"Lyssna"},
+  who:"Vem spelar?",player:"Spelare",addPlayer:"Ny spelare",delPlayer:"Ta bort spelaren",del2:"Tryck igen för att ta bort",pname:"Namn",reset:"Radera framsteg",reset2:"Tryck igen för att radera",close:"Klar",home:"Hem",replay:"Spela igen",next:"Nästa nivå",hear:"Lyssna",slower:"Långsammare",faster:"Snabbare"},
  fr:{name:"Français",pick:"Choisis un jeu !",echo:"L'écho du rythme",read:"Lis le rythme",walk:"Marche en rythme",pWalk:"Tape en rythme pour faire marcher l'oiseau !",keepGoing:"Continue !",hilo:"Monte ou descend ?",place:"Place la note",nameit:"Nomme la note",keys:"Trouve la touche",piano:"Au piano",
   pEcho:"Écoute, puis tape le même rythme !",pRead:"Tape ce rythme !",pHilo:"Écoute ! Le deuxième son monte ou descend ?",up:"Monte",down:"Descend",upSay:"Le son monte !",downSay:"Le son descend !",
-  pPlace:"Pose {n} sur la portée !",pName:"Quelle est cette note ?",pKeys:"Trouve {n} sur le piano !",pKeys2:"Trouve cette note sur le piano !",pPiano:"Joue ceci sur ton piano, puis écoute !",didIt:"C'est fait !",
+  pPlace:"Pose {n} sur la portée !",pName:"Quelle est cette note ?",pKeys:"Trouve {n} sur le piano !",pKeys2:"Trouve cette note sur le piano !",songs:"Joue une chanson",pSongs:"Écoute, puis joue la chanson !",mic:"Microphone",noMic:"Je n'entends pas le piano. Joue, puis touche le bouton.",pPiano:"Joue ceci sur ton piano. Je t'écoute !",didIt:"C'est fait !",
   good:"Bravo !",again:"Essaie encore !",listen:"Écoute",turn:"C'est à toi !",thatIs:"Ça, c'est {n}.",gclef:"Clé de sol",fclef:"Clé de fa",
   done:"Bien joué !",newLevel:"Nouveau niveau !",level:"Niveau",parents:"Pour les parents",lang:"Langue",voice:"Voix",on:"Oui",off:"Non",
-  who:"Qui joue ?",player:"Joueur",addPlayer:"Nouveau joueur",delPlayer:"Supprimer ce joueur",del2:"Touche encore pour supprimer",pname:"Nom",reset:"Effacer la progression",reset2:"Touche encore pour effacer",close:"OK",home:"Accueil",replay:"Rejouer",next:"Niveau suivant",hear:"Écouter"},
+  who:"Qui joue ?",player:"Joueur",addPlayer:"Nouveau joueur",delPlayer:"Supprimer ce joueur",del2:"Touche encore pour supprimer",pname:"Nom",reset:"Effacer la progression",reset2:"Touche encore pour effacer",close:"OK",home:"Accueil",replay:"Rejouer",next:"Niveau suivant",hear:"Écouter",slower:"Plus lent",faster:"Plus vite"},
  it:{name:"Italiano",pick:"Scegli un gioco!",echo:"L'eco del ritmo",read:"Leggi il ritmo",walk:"Cammina a tempo",pWalk:"Batti a tempo per far camminare l'uccellino!",keepGoing:"Continua!",hilo:"Sale o scende?",place:"Metti la nota",nameit:"Che nota è?",keys:"Trova il tasto",piano:"Al pianoforte",
   pEcho:"Ascolta, poi batti lo stesso ritmo!",pRead:"Batti questo ritmo!",pHilo:"Ascolta! Il secondo suono sale o scende?",up:"Sale",down:"Scende",upSay:"Il suono sale!",downSay:"Il suono scende!",
-  pPlace:"Metti {n} sul pentagramma!",pName:"Che nota è questa?",pKeys:"Trova {n} sul pianoforte!",pKeys2:"Trova questa nota sul pianoforte!",pPiano:"Suona questo sul tuo pianoforte, poi ascolta!",didIt:"Fatto!",
+  pPlace:"Metti {n} sul pentagramma!",pName:"Che nota è questa?",pKeys:"Trova {n} sul pianoforte!",pKeys2:"Trova questa nota sul pianoforte!",songs:"Suona una canzone",pSongs:"Ascolta, poi suona la canzone!",mic:"Microfono",noMic:"Non sento il pianoforte. Suona, poi tocca il pulsante.",pPiano:"Suona questo sul tuo pianoforte. Ti ascolto!",didIt:"Fatto!",
   good:"Ottimo!",again:"Riprova!",listen:"Ascolta",turn:"Tocca a te!",thatIs:"Quella è {n}.",gclef:"Chiave di sol",fclef:"Chiave di fa",
   done:"Ben fatto!",newLevel:"Nuovo livello!",level:"Livello",parents:"Per i genitori",lang:"Lingua",voice:"Voce",on:"Sì",off:"No",
-  who:"Chi gioca?",player:"Giocatore",addPlayer:"Nuovo giocatore",delPlayer:"Rimuovi questo giocatore",del2:"Tocca di nuovo per rimuovere",pname:"Nome",reset:"Cancella i progressi",reset2:"Tocca di nuovo per cancellare",close:"Fatto",home:"Inizio",replay:"Gioca ancora",next:"Livello successivo",hear:"Ascolta"}
+  who:"Chi gioca?",player:"Giocatore",addPlayer:"Nuovo giocatore",delPlayer:"Rimuovi questo giocatore",del2:"Tocca di nuovo per rimuovere",pname:"Nome",reset:"Cancella i progressi",reset2:"Tocca di nuovo per cancellare",close:"Fatto",home:"Inizio",replay:"Gioca ancora",next:"Livello successivo",hear:"Ascolta",slower:"Più lento",faster:"Più veloce"}
 };
 const GAMES=[
  {id:"echo",color:"var(--coral)",max:5},{id:"read",color:"#e8590c",max:5},{id:"walk",color:"#b7791f",max:4},{id:"hilo",color:"var(--teal)",max:4},
- {id:"place",color:"var(--violet)",max:5,clef:1},{id:"nameit",color:"var(--sky)",max:5,clef:1},{id:"keys",color:"#2a9d5c",max:6,clef:1},{id:"piano",color:"#d6498f",max:5,clef:1}];
+ {id:"place",color:"var(--violet)",max:5,clef:1},{id:"nameit",color:"var(--sky)",max:5,clef:1},{id:"keys",color:"#2a9d5c",max:6,clef:1},{id:"piano",color:"#d6498f",max:5,clef:1},{id:"songs",color:"#3d5a80",max:18,clef:1}];
 /* A note is a "step": 0 = middle DO, 1 = RE above it, -1 = SI below it. base = step drawn at staff position 0. */
 const CLEF={
  g:{cy:222,base:0,lo:0,hi:10,glyph:"&#x1D11E;",pool:[0,1,2,3,4,5,6],kb:0},
@@ -278,16 +304,16 @@ function hush(t){
 }
 const sayLater=(text,ms=500)=>setTimeout(()=>say(text),ms);
 function tone(step,delay=0,dur=1.8,together){
-  const a=audio();if(!a)return;const t=a.currentTime+delay,m=midi(step);if(!together)hush(t);lastNote=performance.now()+delay*1000;
+  const a=audio();if(!a)return;const t=a.currentTime+delay,m=midi(step);if(!together)hush(t);lastNote=performance.now()+delay*1000;Mic.mute((delay+Math.min(dur,2))*1000+250);
   let best=null;for(const k in pianoBuf)if(best===null||Math.abs(k-m)<Math.abs(best-m))best=+k;
   if(best!==null&&Math.abs(best-m)<=3){ // recorded piano
     const src=a.createBufferSource(),g=a.createGain();src.buffer=pianoBuf[best];src.playbackRate.value=Math.pow(2,(m-best)/12);
     g.gain.setValueAtTime(.95,t);g.gain.setValueAtTime(.95,t+Math.max(.05,dur-.2));g.gain.exponentialRampToValueAtTime(.001,t+dur+.25);
-    src.connect(g);g.connect(a.destination);src.start(t);src.stop(t+dur+.3);ringing.push({g,start:t,end:t+dur+.3});return;
+    src.connect(g);g.connect(a.destination);src.start(t);src.stop(t+dur+.3);const v={g,start:t,end:t+dur+.3};ringing.push(v);return v;
   }
   const f=freq(step),out=a.createGain(),lp=a.createBiquadFilter(); // synthesized fallback until the recordings have loaded
   lp.type="lowpass";lp.Q.value=.4;lp.frequency.setValueAtTime(Math.min(11000,f*14),t);lp.frequency.exponentialRampToValueAtTime(Math.max(700,f*2.5),t+dur*.85);
-  lp.connect(out);out.connect(a.destination);ringing.push({g:out,start:t,end:t+dur});
+  const v={g:out,start:t,end:t+dur};lp.connect(out);out.connect(a.destination);ringing.push(v);
   out.gain.setValueAtTime(.0001,t);out.gain.exponentialRampToValueAtTime(.42,t+.005);out.gain.exponentialRampToValueAtTime(.17,t+.16);out.gain.exponentialRampToValueAtTime(.0006,t+dur);
   [1,.55,.3,.17,.1,.06,.035].forEach((amp,i)=>{
     const n=i+1,fn=f*n*Math.sqrt(1+.00045*n*n);if(fn>12000)return;
@@ -299,7 +325,18 @@ function tone(step,delay=0,dur=1.8,together){
   });
   if(!noiseBuf){noiseBuf=a.createBuffer(1,a.sampleRate*.04,a.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)}
   const ns=a.createBufferSource(),ng=a.createGain(),nf=a.createBiquadFilter();ns.buffer=noiseBuf;nf.type="bandpass";nf.frequency.value=Math.min(5000,f*5);nf.Q.value=.7;
-  ng.gain.value=.11;ns.connect(nf);nf.connect(ng);ng.connect(out);ns.start(t);
+  ng.gain.value=.11;ns.connect(nf);nf.connect(ng);ng.connect(out);ns.start(t);return v;
+}
+/* A note the player plays rings while the finger stays down and is damped on release (a quick tap still sounds briefly). */
+function damp(v){
+  if(!v||!ac)return;const early=v.start+.1-ac.currentTime;if(early>0)return void setTimeout(()=>damp(v),early*1000+5);
+  const t=ac.currentTime;if(v.end<=t)return;v.end=t+.4;Mic.quiet=performance.now()+350;
+  try{v.g.gain.cancelAndHoldAtTime?v.g.gain.cancelAndHoldAtTime(t):v.g.gain.cancelScheduledValues(t);v.g.gain.setTargetAtTime(0,t,.06)}catch(e){}
+}
+function holdTone(e,step,max=4,together){
+  const v=tone(step,0,max,together),id=e.pointerId;
+  const up=ev=>{if(ev.pointerId!==id)return;removeEventListener("pointerup",up,true);removeEventListener("pointercancel",up,true);damp(v)};
+  addEventListener("pointerup",up,true);addEventListener("pointercancel",up,true);return v;
 }
 function tick(delay=0){
   const a=audio();if(!a)return;const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();
@@ -317,7 +354,7 @@ function blip(f,t,dur,vol){
   o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+dur+.02);
 }
 function jingle(good){
-  const a=audio();if(!a)return;const t=a.currentTime+Math.max(0,.8-(performance.now()-lastNote)/1000);hush(t);
+  const a=audio();if(!a)return;const t=a.currentTime+Math.max(0,.8-(performance.now()-lastNote)/1000);hush(t);Mic.mute(1600);
   if(good){blip(1319,t,.16,.13);blip(1760,t+.12,.32,.13)}else{blip(311,t,.15,.13);blip(247,t+.13,.28,.13)}
 }
 function voiceFor(){
@@ -347,7 +384,7 @@ function say(text){
   return clipCache[url].then(buf=>{
     if(id!==sayId)return;
     if(!buf)return deviceSay(text);
-    return new Promise(res=>{const s=a.createBufferSource();s.buffer=buf;s.connect(a.destination);s.onended=res;voiceSrc=s;s.start();setTimeout(res,buf.duration*1000+400)});
+    return new Promise(res=>{const s=a.createBufferSource();s.buffer=buf;s.connect(a.destination);s.onended=res;voiceSrc=s;s.start();Mic.mute(buf.duration*1000+350);setTimeout(res,buf.duration*1000+400)});
   });
 }
 function deviceSay(text){
@@ -356,7 +393,7 @@ function deviceSay(text){
     const pickd=voiceFor();if(pickd.missing)return res();
     let over=false,started=false;const fin=()=>{if(!over){over=true;res()}};
     try{
-      speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=TTS[S.lang];u.rate=.95;
+      speechSynthesis.cancel();Mic.mute(1500+text.length*75);const u=new SpeechSynthesisUtterance(text);u.lang=TTS[S.lang];u.rate=.95;
       if(pickd.voice){u.voice=pickd.voice;u.lang=pickd.voice.lang.replace("_","-")}
       u.onstart=()=>started=true;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);
       setTimeout(()=>{if(!started)fin()},900);setTimeout(fin,1500+text.length*75);
@@ -394,6 +431,7 @@ const ICON={
  home:`<svg viewBox="0 0 24 24" ${SW}><path d="M3 11.5 12 4l9 7.5M6 10v10h12V10"/></svg>`,
  speak:`<svg viewBox="0 0 24 24" ${SW}><path d="M4 9.5v5h4l5 4v-13l-5 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>`,
  gear:`<svg viewBox="0 0 24 24" ${SW}><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2"/></svg>`,
+ mic:`<svg viewBox="0 0 24 24" ${SW}><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>`,
  ear:`<svg viewBox="0 0 24 24" ${SW}><path d="M7 10a5.5 5.5 0 0 1 11 0c0 3-3 4-3 6.5a3 3 0 0 1-5.5 1.6"/><path d="M10 10.5a2.5 2.5 0 0 1 5 0c0 1.2-1.5 1.6-1.5 3"/></svg>`,
  hand:`<svg viewBox="0 0 24 24" ${SW}><path d="M9 12V5a1.6 1.6 0 0 1 3.2 0v5.5l4.6 1.1a2.5 2.5 0 0 1 1.9 2.8L18 19a3 3 0 0 1-3 2h-3.2a3 3 0 0 1-2.4-1.2L5.5 15a1.6 1.6 0 0 1 2.4-2z"/></svg>`,
  replay:`<svg viewBox="0 0 24 24" ${SW}><path transform="matrix(-1 0 0 1 24 0)" d="M19.500 12a7.500 7.500 0 1 1-2.400-5.500M19.500 4v4.500H15"/></svg>`,
@@ -414,13 +452,15 @@ const TILE_ART={
  place:`<svg viewBox="0 0 76 60"><path d="M4 22h68M4 38h68M4 54h68" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="38" cy="38" rx="11" ry="8" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 4"/><ellipse cx="46" cy="14" rx="11" ry="8" fill="#ffd23f" stroke="#232046" stroke-width="3.5"/><path d="M42 24l-3 7m0 0-4-3m4 3 4-1" stroke="#232046" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
  nameit:`<svg viewBox="0 0 76 60"><path d="M4 14h40M4 30h40M4 46h40" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="24" cy="30" rx="11" ry="8" fill="#ffd23f" stroke="#232046" stroke-width="3.5"/><text x="60" y="44" font-family="Fredoka,sans-serif" font-weight="700" font-size="40" fill="#fff" text-anchor="middle">?</text></svg>`,
  keys:`<svg viewBox="0 0 76 60">${MINI_KB}<rect x="38" y="41" width="15" height="15" fill="#ffd23f" stroke="#232046" stroke-width="3"/></svg>`,
+ songs:`<svg viewBox="0 0 76 60" fill="#fff" stroke="#fff" stroke-linecap="round"><ellipse cx="20" cy="47" rx="9" ry="7"/><ellipse cx="52" cy="41" rx="9" ry="7"/><path d="M28 46V15M60 40V9" stroke-width="3.500"/><path d="M28 16l32-6" stroke-width="7"/></svg>`,
  piano:`<svg viewBox="0 0 76 60">${MINI_KB}<ellipse cx="34" cy="12" rx="8" ry="6" fill="#ffd23f" stroke="#232046" stroke-width="3"/><path d="M41 11V1" stroke="#232046" stroke-width="3" stroke-linecap="round"/></svg>`
 };
 
 /* ---------- home ---------- */
+const starsWon=p=>Object.values(p.best||{}).reduce((a,b)=>a+b,0); // best stars of every level added up
 function home(){
-  G=null;const t=T();document.documentElement.lang=S.lang;
-  const tile=g=>{const p=prog(progKey(g));return `<button class="tile" data-g="${g.id}" style="background:${g.color}">${TILE_ART[g.id]}<span>${t[g.id]}</span><small>★ ${p.stars} · ${t.level} ${p.level}</small></button>`};
+  G=null;Mic.stop();const t=T();document.documentElement.lang=S.lang;
+  const tile=g=>{const p=prog(progKey(g)),won=starsWon(p);return `<button class="tile${g.id==="songs"?" full":""}" data-g="${g.id}" style="background:${g.color}">${TILE_ART[g.id]}<span>${t[g.id]}</span><small>★ ${won}/${g.max*3} · ${t.level} ${p.level}</small></button>`};
   const hero=S.clef==="f"?[-7,-5,-3]:[0,2,4];
   app.innerHTML=`<div class="home-top"><h1><span>DO</span> <span>MI</span> <span>SOL</span></h1>
     <button class="round who" id="who" aria-label="${t.who}">${birdFor(S.profiles[S.cur])}</button>
@@ -459,11 +499,11 @@ function parents(){
 
 /* ---------- level page: every level of one game, with the best stars earned on each ---------- */
 function levels(id){
-  G=null;const t=T(),def=GAMES.find(g=>g.id===id),p=prog(progKey(def)),best=p.best||{};
+  G=null;Mic.stop();const t=T(),def=GAMES.find(g=>g.id===id),p=prog(progKey(def)),best=p.best||{};
   app.innerHTML=`<div class="bar"><button class="round" id="home" aria-label="${t.home}">${ICON.home}</button><h2 class="ltitle">${t[id]}</h2>
      ${def.clef?`<span class="round lclef"><svg viewBox="0 0 40 40">${S.clef==="g"?'<text class="clef" x="11" y="29" font-size="23">&#x1D11E;</text>':'<text class="clef" x="7" y="46" font-size="38">&#x1D122;</text>'}</svg></span>`:""}</div>
-   <div class="lgrid">${Array.from({length:def.max},(_,i)=>{const n=i+1,open=n<=p.level;
-     return `<button class="lvl" data-l="${n}" aria-label="${t.level} ${n}" ${open?"":"disabled"} style="background:${def.color}"><b>${open?n:ICON.lock}</b><span class="mini">${[1,2,3].map(k=>ICON.star(k<=(best[n]||0))).join("")}</span></button>`}).join("")}</div>`;
+   <div class="lgrid${id==="songs"?" s3":""}">${Array.from({length:def.max},(_,i)=>{const n=i+1,open=n<=p.level;
+     return `${id==="songs"&&i%3===0?`<h3 class="lsong">${esc(SONGS[i/3].name[S.lang])}</h3>`:""}<button class="lvl" data-l="${n}" aria-label="${t.level} ${n}" ${open?"":"disabled"} style="background:${def.color}"><b>${open?n:ICON.lock}</b><span class="mini">${[1,2,3].map(k=>ICON.star(k<=(best[n]||0))).join("")}</span></button>`}).join("")}</div>`;
   app.querySelector("#home").onclick=home;
   app.querySelectorAll(".lvl").forEach(b=>b.onclick=()=>{audio();startGame(id,+b.dataset.l)});
 }
@@ -471,7 +511,7 @@ function levels(id){
 /* ---------- players ---------- */
 function players(){
   const t=T(),d=document.createElement("div");d.className="sheet";
-  const stars=p=>Object.values(p.games||{}).reduce((a,g)=>a+(g.stars||0),0);
+  const stars=p=>Object.values(p.games||{}).reduce((a,g)=>a+starsWon(g),0);
   d.innerHTML=`<div class="card"><h2>${t.who}</h2>
    <div class="plist">${S.profiles.map((p,i)=>`<button class="pbtn" data-p="${i}" aria-pressed="${i===S.cur}">${birdFor(p)}<span>${esc(playerName(p,i))}</span><small>★ ${stars(p)}</small></button>`).join("")}
      ${S.profiles.length<6?`<button class="pbtn add" id="padd"><b>+</b><span>${t.addPlayer}</span></button>`:""}</div>
@@ -492,7 +532,7 @@ function players(){
 /* ---------- round engine ---------- */
 function startGame(id,level){
   const def=GAMES.find(g=>g.id===id),key=progKey(def);
-  G={id,def,key,clef:S.clef,level:level||prog(key).level,q:0,total:5,mistakes:0,last:null};
+  G={id,def,key,clef:S.clef,level:level||prog(key).level,q:0,total:id==="songs"?3:5,mistakes:0,last:null};
   nextQ();
 }
 function shell(promptHTML,spoken){
@@ -507,13 +547,13 @@ function shell(promptHTML,spoken){
 }
 function nextQ(){
   if(!G)return;if(G.q>=G.total)return finish();G.rehear=null;G.soundOnly=false;
-  ({echo:()=>qRhythm(false),read:()=>qRhythm(true),walk:qWalk,hilo:qHilo,place:qPlace,nameit:qName,keys:qKeys,piano:qPiano})[G.id]();
+  ({echo:()=>qRhythm(false),read:()=>qRhythm(true),walk:qWalk,hilo:qHilo,place:qPlace,nameit:qName,keys:qKeys,piano:qPiano,songs:qSongs})[G.id]();
 }
 async function right(delay=1300){const g=G;g.locked=true;jingle(true);await wait(delay);if(g!==G)return;g.q++;g.locked=false;nextQ()}
 function wrong(elm,quiet){G.mistakes++;if(!quiet)jingle(false);if(elm){elm.classList.remove("shake");void elm.getBoundingClientRect();elm.classList.add("shake")}}
 function finish(){
   const g=G,t=T(),p=prog(g.key),stars=g.mistakes===0?3:g.mistakes<=2?2:1;
-  p.stars+=stars;(p.best=p.best||{})[g.level]=Math.max(p.best[g.level]||0,stars);const up=stars>=2&&g.level===p.level&&p.level<g.def.max;if(up)p.level++;save();G=null;
+  p.stars+=stars;(p.best=p.best||{})[g.level]=Math.max(p.best[g.level]||0,stars);const up=stars>=2&&g.level===p.level&&p.level<g.def.max;if(up)p.level++;save();G=null;Mic.stop();
   app.innerHTML=`<div class="card stage finish">${ICON.bird}<div class="stars">${[1,2,3].map(i=>ICON.star(i<=stars)).join("")}</div>
     <h2>${t.done}</h2>${up?`<p>${t.newLevel}</p>`:""}</div>
    <div class="answers"><button class="big wide" id="again" aria-label="${t.replay}" style="background:var(--violet)">${ICON.replay}</button><button class="big wide" id="home" aria-label="${t.home}" style="background:var(--sky)">${ICON.home}</button><button class="big wide" id="next" aria-label="${t.next}" style="background:var(--good)" ${g.level<p.level?"":"disabled"}>${ICON.next}</button></div>`;
@@ -571,25 +611,167 @@ function qKeys(){
   if(staffMode){ui.stage.innerHTML=staffSVG(noteSVG(s));ui.answers.innerHTML=kb}else{ui.stage.innerHTML=kb;ui.stage.style.padding="18px"}
   if(G.q===0||!staffMode)say(spoken);
   app.querySelectorAll(".key").forEach(k=>k.addEventListener("pointerdown",e=>{
-    e.preventDefault();if(G.locked)return;const st=+k.dataset.step;tone(st);
+    e.preventDefault();if(G.locked)return;const st=+k.dataset.step;holdTone(e,st,3);
     if(mod7(st)===mod7(s)){k.classList.add("ok");right(1700)}
     else{k.classList.add("no");wrong(k.ownerSVGElement,true);setTimeout(()=>k.classList.remove("no"),500)}
   }));
 }
 
-/* ---------- game: play it on your piano ---------- */
+/* ---------- microphone: hears which note a real piano plays ---------- */
+// The pitch of one window of sound in Hz (0 = no clear pitch), by normalised autocorrelation.
+function pitchOf(x,sr){
+  const n=x.length,lo=Math.max(2,Math.floor(sr/1200)),hi=Math.min(n>>1,Math.ceil(sr/60)),v=new Float32Array(hi+2);
+  for(let L=lo-1;L<=hi+1;L++){let a=0,m=0;for(let i=0,e=n-L;i<e;i++){const p=x[i],q=x[i+L];a+=p*q;m+=p*p+q*q}v[L]=m>0?2*a/m:0}
+  let top=0,first=0;
+  for(let L=lo;L<=hi;L++)if(v[L]>v[L-1]&&v[L]>=v[L+1]&&v[L]>top)top=v[L];
+  if(top<.7)return 0;
+  for(let L=lo;L<=hi&&!first;L++)if(v[L]>v[L-1]&&v[L]>=v[L+1]&&v[L]>=top*.9)first=L;
+  const d=v[first-1]-2*v[first]+v[first+1];
+  return sr/(first+(d?(v[first-1]-v[first+1])/(2*d):0));
+}
+// Feed it one window of sound after another; it answers with the note (midi number) each time a new note is struck, else -1.
+const hearState=()=>({floor:0,low:0,cur:-1,cand:-1,count:0,armed:false,hit:0,last:-1e9});
+function hear(st,x,sr,now){
+  // rms = how loud; att = how bright the newest part is (a hammer strike is bright, even on a note that is still ringing)
+  let e=0,h=0;const n=x.length,k=n>>1;for(let i=0;i<n;i++)e+=x[i]*x[i];for(let i=n-k,p=0;i<n;i+=4){const c=x[i]+x[i+1]+x[i+2]+x[i+3],d=c-p;if(i>n-k)h+=d*d;p=c}
+  const rms=Math.sqrt(e/n),att=Math.sqrt(h/k);
+  if(rms<.0004){Object.assign(st,hearState(),{last:st.last});return -1}
+  if(now-st.last<160){st.floor=Math.max(st.floor,att);st.low=Math.max(st.low,rms)}
+  else{if(att<st.floor)st.floor=att;if(rms<st.low)st.low=rms;if((att>st.floor*1.6+.00004||rms>st.low*1.45+.0002)&&!st.armed){st.armed=true;st.hit=now}}
+  const f=pitchOf(x,sr),m=f?Math.round(69+12*Math.log2(f/440)):-1;
+  if(m<0){st.cand=-1;st.count=0;return -1}
+  if(m===st.cand)st.count++;else{st.cand=m;st.count=1}
+  // after a new attack, wait until the window holds mostly the new note before naming it
+  if(st.count>=2&&((st.armed&&now-st.hit>=75)||(!st.armed&&st.count>=4&&(m-st.cur)%12!==0))){st.cur=m;st.armed=false;st.floor=att;st.low=rms;st.last=now;return m}
+  return -1;
+}
+const Mic={on:false,cb:null,quiet:0,timer:0,
+  async start(){
+    if(this.on)return true;const a=audio();
+    if(!a||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return false;
+    try{this.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(e){return false}
+    try{this.src=a.createMediaStreamSource(this.stream);this.an=a.createAnalyser();this.an.fftSize=4096;this.src.connect(this.an)}catch(e){return false}
+    this.buf=new Float32Array(4096);this.half=new Float32Array(2048);this.st=hearState();this.on=true;
+    clearInterval(this.timer);this.timer=setInterval(()=>this.tick(),40);return true;
+  },
+  stop(){clearInterval(this.timer);this.cb=null;if(!this.on)return;this.on=false;try{this.stream.getTracks().forEach(t=>t.stop());this.src.disconnect()}catch(e){}},
+  mute(ms){this.quiet=Math.max(this.quiet,performance.now()+ms)}, // the app's own sounds must not count as the piano
+  tick(){
+    const now=performance.now();if(!this.cb)return;if(now<this.quiet){this.st=hearState();return}
+    this.an.getFloatTimeDomainData(this.buf);for(let i=0;i<2048;i++)this.half[i]=(this.buf[2*i]+this.buf[2*i+1])/2;
+    const m=hear(this.st,this.half,ac.sampleRate/2,now);if(m>=0&&this.cb)this.cb(m);
+  }
+};
+// The round microphone button of a game: tap to switch listening on or off; "heard" gets every note the piano plays.
+function useMic(btn,heard,auto,onState){
+  const set=on=>{btn.setAttribute("aria-pressed",on);if(onState)onState(on)};
+  const go=async()=>{const ok=await Mic.start();S.mic=ok;save();if(!btn.isConnected)return;if(ok)Mic.cb=heard;set(ok)};
+  btn.onclick=()=>{audio();if(Mic.on){Mic.stop();S.mic=false;save();set(false)}else go()};
+  if(Mic.on){Mic.cb=heard;set(true)}else{set(false);if(auto)go()}
+}
+
+/* ---------- game: play it on your piano (the microphone checks the notes) ---------- */
 function qPiano(){
-  const t=T(),lv=G.level,n=lv<4?1:lv===4?3:4,p=pool([3,5,7,5,7][lv-1]).sort((a,b)=>a-b);
+  const t=T(),g=G,q=g.q,lv=g.level,n=lv<4?1:lv===4?3:4,p=pool([3,5,7,5,7][lv-1]).sort((a,b)=>a-b);
   let i,mel;do{i=Math.floor(Math.random()*p.length);mel=[p[i]];
     while(mel.length<n){i=Math.max(0,Math.min(p.length-1,i+pick([-1,1,1,-1,0])));mel.push(p[i])}
-  }while(mel.join()===G.last);G.last=mel.join();
+  }while(mel.join()===g.last);g.last=mel.join();
   const ui=shell(t.pPiano,t.pPiano);
-  ui.stage.innerHTML=staffSVG(mel.map((s,k)=>noteSVG(s,{x:n===1?215:140+k*(180/(n-1))})).join(""));
-  if(G.q===0)say(t.pPiano);
-  const notes=[...ui.stage.querySelectorAll(".note")];
-  ui.answers.innerHTML=`<button class="big wide" id="hear" style="background:var(--sky)">${ICON.ear}<span>${t.hear}</span></button><button class="big wide" id="ok" style="background:var(--good)">${ICON.check}<span>${t.didIt}</span></button>`;
+  ui.stage.innerHTML=staffSVG(mel.map((s,k)=>noteSVG(s,{x:n===1?215:140+k*(180/(n-1))})).join(""))+`<button class="round micb" id="mic" aria-label="${t.mic}">${ICON.mic}</button><p class="micnote" hidden>${t.noMic}</p>`;
+  const notes=[...ui.stage.querySelectorAll(".note")],staff=ui.stage.firstChild,note=ui.stage.querySelector(".micnote");
+  ui.answers.innerHTML=`<button class="big wide" id="hear" style="background:var(--sky)">${ICON.ear}<span>${t.hear}</span></button><button class="big wide" id="ok" hidden style="background:var(--good)">${ICON.check}<span>${t.didIt}</span></button>`;
+  const okB=ui.answers.querySelector("#ok");
+  let at=0,missed=false,idle=0;
+  const alive=()=>g===G&&g.q===q&&staff.isConnected;
+  const nudge=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(alive()&&Mic.on){okB.hidden=false;note.hidden=false}},20000)}; // nothing heard for a while: offer the button
   ui.answers.querySelector("#hear").onclick=()=>mel.forEach((s,k)=>{tone(s,k*.7,k===mel.length-1?1.6:.7);setTimeout(()=>rehop(notes[k]),k*700)});
-  ui.answers.querySelector("#ok").onclick=()=>{if(!G.locked)right(900)};
+  okB.onclick=()=>{if(!g.locked&&alive()){Mic.cb=null;right(900)}};
+  function heard(m){
+    if(!alive()||g.locked)return;nudge();
+    if((m-midi(mel[at]))%12===0){
+      notes[at].classList.add("got");rehop(notes[at]);missed=false;
+      if(++at>=mel.length){Mic.cb=null;clearTimeout(idle);right(1500)}
+    }else if(!missed){missed=true;wrong(staff,true)}
+    else{staff.classList.remove("shake");void staff.getBoundingClientRect();staff.classList.add("shake")}
+  }
+  useMic(ui.stage.querySelector("#mic"),heard,S.mic!==false,on=>{okB.hidden=on;note.hidden=on;if(on)nudge()});
+  if(q===0)say(t.pPiano);
+}
+
+/* ---------- game: play a song (on the screen keyboard or, with the microphone on, a real piano) ---------- */
+/* A song is four bars of 4 beats. A note is its step (0 = DO) and a length mark: none = 1 beat, - = 2, = = 4, . = half a beat, ' = 1 and a half. */
+const SONGS=[
+ {name:{en:"Twinkle, Twinkle, Little Star",sv:"Blinka lilla stjärna",fr:"Ah ! vous dirai-je, maman",it:"Brilla, brilla, stellina"},bars:["0 0 4 4","5 5 4-","3 3 2 2","1 1 0-"]},
+ {name:{en:"Frère Jacques",sv:"Broder Jakob",fr:"Frère Jacques",it:"Fra Martino"},bars:["0 1 2 0","0 1 2 0","2 3 4-","2 3 4-"]},
+ {name:{en:"Mary Had a Little Lamb",sv:"Mary Had a Little Lamb",fr:"Mary Had a Little Lamb",it:"Mary Had a Little Lamb"},bars:["2 1 0 1","2 2 2-","1 1 1-","2 4 4-"]},
+ {name:{en:"Au clair de la lune",sv:"Au clair de la lune",fr:"Au clair de la lune",it:"Au clair de la lune"},bars:["0 0 0 1","2- 1-","0 2 1 1","0="]},
+ {name:{en:"Ode to Joy",sv:"Till glädjen",fr:"Hymne à la joie",it:"Inno alla gioia"},bars:["2 2 3 4","4 3 2 1","0 0 1 2","2' 1. 1-"]},
+ {name:{en:"Jingle Bells",sv:"Bjällerklang",fr:"Vive le vent",it:"Jingle Bells"},bars:["2 2 2-","2 2 2-","2 4 0' 1.","2="]}];
+const SONG_LEN={"-":2,"=":4,".":.5,"'":1.5};
+function qSongs(){
+  const t=T(),g=G,q=g.q,lv=g.level,song=SONGS[Math.floor((lv-1)/3)],stage=(lv-1)%3,shift=g.clef==="f"?-7:0;
+  // stage 1: the first two bars, slowly; stage 2: all four bars; stage 3: all four bars, quicker
+  const bars=song.bars.slice(0,stage?4:2).map(b=>b.split(" ").map(k=>({s:parseInt(k)+shift,d:SONG_LEN[k.slice(-1)]||1})));
+  const flat=[];bars.forEach((b,bi)=>{let o=0,x=140;b.forEach(nt=>{flat.push({s:nt.s,d:nt.d,bar:bi,o,x});o+=nt.d;x+=Math.max(46,nt.d*52)})});
+  const beat=[850,700,540][stage],hints=q===0||(q===1&&stage===0);
+  const ui=shell(esc(song.name[S.lang]),t.pSongs);
+  ui.stage.innerHTML=`<div id="sheet"></div><div class="barsrow">${bars.map(()=>"<i></i>").join("")}</div><button class="round micb" id="mic" aria-label="${t.mic}">${ICON.mic}</button>`;
+  ui.answers.innerHTML=keyboard(C().kb);
+  const sheet=ui.stage.querySelector("#sheet"),pills=[...ui.stage.querySelectorAll(".barsrow i")],keys=[...ui.answers.querySelectorAll(".key")];
+  let at=0,missed=false,mode="wait",run=0,shown=-1;
+  const alive=()=>g===G&&g.q===q&&sheet.isConnected;
+  const noteEl=i=>sheet.querySelector(".n"+i);
+  function show(bi){
+    pills.forEach((p,k)=>p.className=k<bi?"done":k===bi?"now":"");
+    if(bi===shown)return;shown=bi;
+    sheet.innerHTML=staffSVG(flat.map((nt,i)=>{
+      if(nt.bar!==bi)return "";
+      const x=nt.x,pos=nt.s-C().base,y=Y(pos),up=pos<6;
+      let extra="";
+      if(nt.d===1.5)extra=`<circle class="dot" cx="${x+36}" cy="${y-(pos%2?0:9)}" r="5.500"/>`;
+      if(nt.d===.5)extra=up?`<path class="flag" d="M${x+19} ${y-98}q28 24 12 54"/>`:`<path class="flag" d="M${x-19} ${y+98}q28 -24 12 -54"/>`;
+      return noteAt(pos,{x,cls:"n"+i+(nt.d>=2?" hollow":"")+(nt.d===4?" nostem":"")})+extra;
+    }).join(""));
+  }
+  function mark(){
+    flat.forEach((nt,i)=>{const e=noteEl(i);if(e)e.classList.toggle("got",mode!=="demo"&&i<at)});
+    keys.forEach(k=>{k.classList.remove("on");k.classList.toggle("hint",hints&&mode==="play"&&at<flat.length&&+k.dataset.step===flat[at].s)});
+  }
+  function yourTurn(speak){mode="play";at=0;missed=false;shown=-1;show(0);mark();if(speak)say(t.turn)}
+  async function demo(pre){
+    const r=++run;mode="demo";at=0;shown=-1;show(0);mark();
+    await pre;await wait(400);if(!alive()||r!==run)return;
+    flat.forEach((nt,i)=>setTimeout(()=>{
+      if(!alive()||r!==run)return;tone(nt.s,0,nt.d*beat/1000);show(nt.bar);
+      sheet.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));const e=noteEl(i);if(e)e.classList.add("on");
+      keys.forEach(k=>k.classList.toggle("on",+k.dataset.step===nt.s));
+    },(nt.bar*4+nt.o)*beat));
+    await wait(bars.length*4*beat+350);if(!alive()||r!==run)return;
+    yourTurn(true);
+  }
+  // one note from the player: a key of the screen keyboard, or a note the microphone heard
+  function played(same,key){
+    if(mode!=="play"||g.locked||!alive())return;
+    if(same){
+      const e=noteEl(at);if(e){e.classList.add("got");rehop(e)}
+      if(key){key.classList.add("ok");setTimeout(()=>key.classList.remove("ok"),250)}
+      missed=false;at++;
+      if(at>=flat.length){mode="done";mark();Mic.cb=null;sayLater(t.good,500);return right(1700)}
+      if(flat[at].bar!==shown){const nb=flat[at].bar;setTimeout(()=>{if(alive()&&mode==="play"&&at<flat.length&&flat[at].bar===nb){show(nb);mark()}},260)}
+      mark();
+    }else{
+      if(key){key.classList.add("no");setTimeout(()=>key.classList.remove("no"),400)}
+      if(!missed){missed=true;wrong(sheet,true)}
+      else{sheet.classList.remove("shake");void sheet.getBoundingClientRect();sheet.classList.add("shake")}
+    }
+  }
+  keys.forEach(k=>k.addEventListener("pointerdown",e=>{
+    e.preventDefault();if(mode!=="play"||g.locked)return;const st=+k.dataset.step;holdTone(e,st,3);
+    played(mod7(st)===mod7(flat[at].s),k);
+  }));
+  useMic(ui.stage.querySelector("#mic"),m=>{if(mode==="play"&&at<flat.length)played((m-midi(flat[at].s))%12===0,null)},S.mic===true);
+  g.rehear=()=>{if(mode==="play")demo(wait(1500))};
+  if(q===0)demo(say(t.pSongs));else yourTurn(true);
 }
 
 /* ---------- game: up or down ---------- */
@@ -614,7 +796,7 @@ function qHilo(){
 }
 
 /* ---------- games: echo the rhythm / read the rhythm ---------- */
-const BEAT=640; // ms
+const TEMPOS=[920,770,640,540,450]; // ms per beat, slow to fast; S.tempo picks one
 const BARS_A=[[1,1,1,1],[1,1,2],[2,1,1],[2,2],[1,2,1]];
 const BARS_B=[[1,1,.5,.5,1],[.5,.5,1,1,1],[1,.5,.5,1,1],[.5,.5,1,.5,.5,1],[.5,.5,.5,.5,1,1],[.5,.5,1,2],[1,.5,.5,2]];
 function rhythmBars(level){
@@ -630,17 +812,28 @@ function barNotes(b){
     out+=`<g class="beat nt">${beam}<line x1="${x+10}" x2="${x+10}" y1="57" y2="${d===.5?15:12}" stroke-width="4"/><ellipse cx="${x}" cy="60" rx="11" ry="8" transform="rotate(-20 ${x} 60)" ${d===2?'fill="#fffaf0" stroke-width="4"':'fill="currentColor" stroke-width="2"'}/></g>`;
     o+=d;
   });
-  return `<div class="measure"><svg class="mnotes" viewBox="0 0 200 76">${out}</svg></div>`;
+  return `<div class="measure rd"><svg class="mnotes" viewBox="0 0 200 76">${out}</svg><div class="time">${b.map(d=>`<i style="flex:${d} 0 0"><b></b></i>`).join("")}</div></div>`;
 }
 function qRhythm(read){
   const t=T(),g=G,q=g.q;let bars,key;do{bars=rhythmBars(g.level);key=JSON.stringify(bars)}while(key===g.last);g.last=key;
   const pat=bars.flat(),prompt=read?t.pRead:t.pEcho,ui=shell(prompt,prompt);ui.stage.classList.add("echo");
   ui.stage.innerHTML=`<div class="track n${bars.length}"><span class="tsig"><b>4</b><b>4</b></span><div class="measures">${bars.map(read?barNotes:barPills).join("")}</div></div>
+    <div class="tempo"><button id="slow" aria-label="${t.slower}">🐢</button><span class="tdots">${"<i></i>".repeat(TEMPOS.length)}</span><button id="fast" aria-label="${t.faster}">🐇</button></div>
     <button class="drum" id="drum" disabled aria-label="drum"></button>`;
   ui.answers.innerHTML=`${ICON.bird}<div class="phase" id="phase"></div>`;
+  const cells=[...ui.stage.querySelectorAll(".time b")],slow=ui.stage.querySelector("#slow"),fast=ui.stage.querySelector("#fast"),tdots=[...ui.stage.querySelectorAll(".tdots i")];
   const beats=[...ui.stage.querySelectorAll(".beat")],drumB=ui.stage.querySelector("#drum"),phase=ui.answers.querySelector("#phase"),bird=ui.answers.querySelector(".bird");
   const onsets=[];pat.reduce((a,d)=>(onsets.push(a),a+d),0);
-  let taps=[],fails=0,mode="wait",endTimer=0,seq=0;
+  let taps=[],fails=0,mode="wait",endTimer=0,seq=0,tempo=Math.min(TEMPOS.length-1,Math.max(0,S.tempo??2)),BEAT=TEMPOS[tempo],clock=0;
+  // the time line under the notes: one bar per note, as long as the note, filling at the tempo
+  function stopClock(){clock++;cells.forEach(c=>{c.style.transition="none";c.style.width="0"})}
+  function runClock(mine){
+    stopClock();const id=clock;cells.forEach(c=>c.parentNode.parentNode.classList.toggle("mine",!!mine));
+    cells.forEach((c,k)=>setTimeout(()=>{if(id!==clock||!alive())return;void c.offsetWidth;c.style.transition=`width ${pat[k]*BEAT}ms linear`;c.style.width="100%"},onsets[k]*BEAT));
+  }
+  function syncTempo(){tdots.forEach((d,i)=>d.classList.toggle("on",i<=tempo));slow.disabled=mode!=="tap"||tempo===0;fast.disabled=mode!=="tap"||tempo===TEMPOS.length-1}
+  function setTempo(d){if(mode!=="tap")return;tempo+=d;BEAT=TEMPOS[tempo];S.tempo=tempo;save();clearTimeout(endTimer);listen(wait(250))}
+  slow.onclick=()=>setTempo(-1);fast.onclick=()=>setTempo(1);
   const alive=()=>g===G&&g.q===q&&drumB.isConnected;
   const reset=()=>beats.forEach(b=>{b._id=0;b.classList.remove("on","mine");b.style.setProperty("--p","0%")});
   // Colour a note; a long note fills one beat at a time (a half note: half now, the rest on the next beat).
@@ -650,17 +843,18 @@ function qRhythm(read){
     const n=Math.max(1,Math.round(pat[i])),id=++seq;b._id=id;b.classList.add(cls);b.style.setProperty("--p",100/n+"%");
     for(let k=1;k<n;k++)setTimeout(()=>{if(b._id===id&&alive())b.style.setProperty("--p",(k+1)*100/n+"%")},k*BEAT);
   }
-  function yourTurn(speak){reset();taps=[];mode="tap";drumB.disabled=false;phase.innerHTML=ICON.hand+`<span>${t.turn}</span>`;if(speak)say(t.turn)}
+  function yourTurn(speak){reset();stopClock();taps=[];mode="tap";syncTempo();drumB.disabled=false;phase.innerHTML=ICON.hand+`<span>${t.turn}</span>`;if(speak)say(t.turn)}
   async function listen(pre){
-    mode="listen";drumB.disabled=true;taps=[];reset();
+    mode="listen";drumB.disabled=true;taps=[];reset();stopClock();syncTempo();
     phase.innerHTML=ICON.ear+`<span>${t.listen}</span>`;
     await pre;await wait(500);if(!alive())return;
+    setTimeout(()=>alive()&&runClock(false),50);
     onsets.forEach((o,i)=>{tone(4,o*BEAT/1000+.05,pat[i]*BEAT/1000);setTimeout(()=>{if(!alive())return;light(i,"on");rehop(bird)},o*BEAT+50)});
     await wait((onsets[onsets.length-1]+pat[pat.length-1])*BEAT+150);if(!alive())return;
-    yourTurn(!read&&q===0&&fails===0);
+    yourTurn(q===0&&fails===0);
   }
   function judge(){
-    if(!alive()||mode!=="tap")return;mode="judge";drumB.disabled=true;
+    if(!alive()||mode!=="tap")return;mode="judge";drumB.disabled=true;syncTempo();
     let ok=taps.length===pat.length;
     if(ok){
       const span=taps[taps.length-1]-taps[0],unit=span/onsets[onsets.length-1];
@@ -670,17 +864,15 @@ function qRhythm(read){
     if(ok){sayLater(t.good,500);return right(1600)}
     fails++;wrong(ui.stage.querySelector(".track"));
     if(fails>=3){g.locked=true;setTimeout(()=>{if(g===G){g.locked=false;g.q++;nextQ()}},1100)}
-    else if(read&&fails<2){say(t.again);setTimeout(()=>alive()&&yourTurn(false),1000)}
     else listen(say(t.again));
   }
   drumB.addEventListener("pointerdown",e=>{
     e.preventDefault();if(mode!=="tap")return;
-    tone(4,0,2*BEAT/1000);drumB.classList.add("hit");setTimeout(()=>drumB.classList.remove("hit"),90);
-    taps.push(performance.now());light(taps.length-1,"mine");
+    holdTone(e,4);drumB.classList.add("hit");setTimeout(()=>drumB.classList.remove("hit"),90);
+    taps.push(performance.now());light(taps.length-1,"mine");if(taps.length===1)runClock(true);
     clearTimeout(endTimer);endTimer=setTimeout(judge,taps.length>=pat.length?520:2600);
   });
-  if(read){yourTurn(false);if(q===0)say(prompt)}
-  else{g.rehear=()=>{if(mode==="tap"||mode==="listen"){clearTimeout(endTimer);listen(wait(1800))}};listen(q===0?say(prompt):wait(200))}
+  g.rehear=()=>{if(mode==="tap"){clearTimeout(endTimer);listen(wait(1800))}};syncTempo();listen(q===0?say(prompt):wait(200));
 }
 
 /* ---------- game: walk the beat ---------- */
@@ -726,7 +918,7 @@ function qWalk(){
   }
   drumB.addEventListener("pointerdown",e=>{
     e.preventDefault();if(mode!=="tap")return;
-    tone(4,0,.6,true);drumB.classList.add("hit");setTimeout(()=>drumB.classList.remove("hit"),90);
+    holdTone(e,4,2,true);drumB.classList.add("hit");setTimeout(()=>drumB.classList.remove("hit"),90);
     taps.push(performance.now());const i=taps.length-1;
     waiting.style.visibility="hidden";if(i>0)stones[i-1].innerHTML="";stones[i].className="done";stones[i].innerHTML=ICON.bird;
     clearTimeout(idle);

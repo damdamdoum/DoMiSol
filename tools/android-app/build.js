@@ -22,6 +22,13 @@ if (!fs.existsSync(path.join(here, "node_modules"))) run("npm install --no-audit
 if (!fs.existsSync(path.join(here, "android"))) run("npx cap add android");
 run("npx cap sync android");
 
+// 2b. the microphone (the app listens to a real piano)
+const manifest = path.join(here, "android", "app", "src", "main", "AndroidManifest.xml");
+let mf = fs.readFileSync(manifest, "utf8");
+for (const p of ["RECORD_AUDIO", "MODIFY_AUDIO_SETTINGS"])
+  if (!mf.includes("android.permission." + p)) mf = mf.replace("</manifest>", '    <uses-permission android:name="android.permission.' + p + '" />\n</manifest>');
+fs.writeFileSync(manifest, mf);
+
 // 3. launcher icon and its background colour
 const res = path.join(here, "android", "app", "src", "main", "res");
 run(`node "${path.join(root, "tools", "pwa", "build.js")}" --android-res "${res}"`, root);

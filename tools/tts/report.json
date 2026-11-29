@@ -35,10 +35,10 @@
   "attempt": 1
  },
  "en/pPiano": {
-  "text": "Play this on your piano, then listen!",
-  "score": 1,
-  "heard": "Play this on your piano, then listen.",
-  "dur": 1.74,
+  "text": "Play this on your piano. I am listening!",
+  "score": 1.0,
+  "heard": "Play this on your piano, I am listening.",
+  "dur": 2.23,
   "attempt": 0
  },
  "en/pHilo": {
@@ -294,10 +294,10 @@
   "attempt": 0
  },
  "sv/pPiano": {
-  "text": "Spela det här på ditt piano, och lyssna sedan!",
-  "score": 1,
-  "heard": "Spela det här på ditt piano och lyssna sedan!",
-  "dur": 2.43,
+  "text": "Spela det här på ditt piano. Jag lyssnar!",
+  "score": 1.0,
+  "heard": "Spela det här på ditt piano, jag lyssnar.",
+  "dur": 2.51,
   "attempt": 0
  },
  "sv/pHilo": {
@@ -553,11 +553,11 @@
   "attempt": 7
  },
  "fr/pPiano": {
-  "text": "Joue ceci sur ton piano, puis écoute !",
-  "score": 1,
-  "heard": "Joue ceci sur ton piano, puis écoute.",
-  "dur": 1.81,
-  "attempt": 1
+  "text": "Joue ceci sur ton piano. Je t'écoute !",
+  "score": 1.0,
+  "heard": "Joue ceci sur ton piano, je t'écoute.",
+  "dur": 2.21,
+  "attempt": 2
  },
  "fr/pHilo": {
   "text": "Écoute ! Le deuxième son monte ou descend ?",
@@ -812,11 +812,11 @@
   "attempt": 0
  },
  "it/pPiano": {
-  "text": "Suona questo sul tuo pianoforte, poi ascolta!",
-  "score": 1,
-  "heard": "Suona questo sul tuo pianoforte, poi ascolta...",
-  "dur": 2.53,
-  "attempt": 2
+  "text": "Suona questo sul tuo pianoforte. Ti ascolto!",
+  "score": 0.941,
+  "heard": "Suona questo sul tuo pianoforte che ascolto.",
+  "dur": 2.61,
+  "attempt": 0
  },
  "it/pHilo": {
   "text": "Ascolta! Il secondo suono sale o scende?",
@@ -1054,6 +1054,34 @@
   "score": 0.969,
   "heard": "Prova questa nota sul pianoforte.",
   "dur": 2.03,
+  "attempt": 0
+ },
+ "en/pSongs": {
+  "text": "Listen, then play the song!",
+  "score": 1.0,
+  "heard": "Listen, then play the song.",
+  "dur": 1.57,
+  "attempt": 0
+ },
+ "sv/pSongs": {
+  "text": "Lyssna, och spela sedan sången!",
+  "score": 0.931,
+  "heard": "Lyssna och spela fredansången!",
+  "dur": 2.19,
+  "attempt": 0
+ },
+ "fr/pSongs": {
+  "text": "Écoute, puis joue la chanson !",
+  "score": 1.0,
+  "heard": "Écoute, puis joue la chanson!",
+  "dur": 1.87,
+  "attempt": 0
+ },
+ "it/pSongs": {
+  "text": "Ascolta, poi suona la canzone!",
+  "score": 1.0,
+  "heard": "Ascolta, poi suona la canzone.",
+  "dur": 2.01,
   "attempt": 0
  }
 }

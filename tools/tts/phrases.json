@@ -22,7 +22,7 @@
   },
   {
    "id": "pPiano",
-   "text": "Play this on your piano, then listen!"
+   "text": "Play this on your piano. I am listening!"
   },
   {
    "id": "pHilo",
@@ -39,6 +39,10 @@
   {
    "id": "pWalk",
    "text": "Tap along with the beat to help the bird walk!"
+  },
+  {
+   "id": "pSongs",
+   "text": "Listen, then play the song!"
   },
   {
    "id": "good",
@@ -176,7 +180,7 @@
   },
   {
    "id": "pPiano",
-   "text": "Spela det här på ditt piano, och lyssna sedan!"
+   "text": "Spela det här på ditt piano. Jag lyssnar!"
   },
   {
    "id": "pHilo",
@@ -193,6 +197,10 @@
   {
    "id": "pWalk",
    "text": "Tryck i takt så att fågeln kan gå!"
+  },
+  {
+   "id": "pSongs",
+   "text": "Lyssna, och spela sedan sången!"
   },
   {
    "id": "good",
@@ -330,7 +338,7 @@
   },
   {
    "id": "pPiano",
-   "text": "Joue ceci sur ton piano, puis écoute !"
+   "text": "Joue ceci sur ton piano. Je t'écoute !"
   },
   {
    "id": "pHilo",
@@ -347,6 +355,10 @@
   {
    "id": "pWalk",
    "text": "Tape en rythme pour faire marcher l'oiseau !"
+  },
+  {
+   "id": "pSongs",
+   "text": "Écoute, puis joue la chanson !"
   },
   {
    "id": "good",
@@ -484,7 +496,7 @@
   },
   {
    "id": "pPiano",
-   "text": "Suona questo sul tuo pianoforte, poi ascolta!"
+   "text": "Suona questo sul tuo pianoforte. Ti ascolto!"
   },
   {
    "id": "pHilo",
@@ -501,6 +513,10 @@
   {
    "id": "pWalk",
    "text": "Batti a tempo per far camminare l'uccellino!"
+  },
+  {
+   "id": "pSongs",
+   "text": "Ascolta, poi suona la canzone!"
   },
   {
    "id": "good",
