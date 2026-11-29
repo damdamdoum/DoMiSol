@@ -1,0 +1,11 @@
+{
+  "name": "domisol-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android wrapper for Do Mi Sol Play",
+  "dependencies": {
+    "@capacitor/android": "latest",
+    "@capacitor/cli": "latest",
+    "@capacitor/core": "latest"
+  }
+}

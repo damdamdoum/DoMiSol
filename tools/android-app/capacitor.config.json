@@ -1,0 +1,9 @@
+{
+  "appId": "com.domisol.play",
+  "appName": "Do Mi Sol Play",
+  "webDir": "www",
+  "backgroundColor": "#ffd23f",
+  "android": {
+    "backgroundColor": "#ffd23f"
+  }
+}

@@ -1,0 +1,1059 @@
+{
+ "en/pick": {
+  "text": "Pick a game!",
+  "score": 1,
+  "heard": "Pick a game.",
+  "dur": 0.82,
+  "attempt": 1
+ },
+ "en/gclef": {
+  "text": "G clef",
+  "score": 1,
+  "heard": "G-Clef.",
+  "dur": 0.82,
+  "attempt": 0
+ },
+ "en/fclef": {
+  "text": "F clef",
+  "score": 1,
+  "heard": "F clef.",
+  "dur": 1,
+  "attempt": 1
+ },
+ "en/pName": {
+  "text": "Which note is this?",
+  "score": 1,
+  "heard": "Which note is this?",
+  "dur": 1.08,
+  "attempt": 0
+ },
+ "en/pKeys_2": {
+  "text": "Find this note on the piano!",
+  "score": 1,
+  "heard": "Find this note on the piano.",
+  "dur": 1.61,
+  "attempt": 1
+ },
+ "en/pPiano": {
+  "text": "Play this on your piano, then listen!",
+  "score": 1,
+  "heard": "Play this on your piano, then listen.",
+  "dur": 1.74,
+  "attempt": 0
+ },
+ "en/pHilo": {
+  "text": "Listen! Does the second sound go up or down?",
+  "score": 1,
+  "heard": "Listen, does the second sound go up or down?",
+  "dur": 2.4,
+  "attempt": 0
+ },
+ "en/pEcho": {
+  "text": "Listen, then tap the same rhythm!",
+  "score": 1,
+  "heard": "Listen, then tap the same rhythm.",
+  "dur": 1.93,
+  "attempt": 0
+ },
+ "en/pRead": {
+  "text": "Tap this rhythm!",
+  "score": 1,
+  "heard": "Tap this rhythm.",
+  "dur": 1.17,
+  "attempt": 0
+ },
+ "en/pWalk": {
+  "text": "Tap along with the beat to help the bird walk!",
+  "score": 1,
+  "heard": "Tap along with the beat to help the bird walk.",
+  "dur": 1.85,
+  "attempt": 0
+ },
+ "en/good": {
+  "text": "Great!",
+  "score": 1,
+  "heard": "Great.",
+  "dur": 0.53,
+  "attempt": 0
+ },
+ "en/again": {
+  "text": "Try again!",
+  "score": 1,
+  "heard": "Try again.",
+  "dur": 1.05,
+  "attempt": 1
+ },
+ "en/turn": {
+  "text": "Your turn!",
+  "score": 1,
+  "heard": "Your turn!",
+  "dur": 0.99,
+  "attempt": 0
+ },
+ "en/done": {
+  "text": "Well done!",
+  "score": 1,
+  "heard": "Well done!",
+  "dur": 1.01,
+  "attempt": 0
+ },
+ "en/upSay": {
+  "text": "It goes up!",
+  "score": 1,
+  "heard": "It goes up.",
+  "dur": 0.99,
+  "attempt": 0
+ },
+ "en/downSay": {
+  "text": "It goes down!",
+  "score": 1,
+  "heard": "It goes down.",
+  "dur": 0.91,
+  "attempt": 1
+ },
+ "en/doneNew": {
+  "text": "Well done! New level!",
+  "score": 1,
+  "heard": "Well done, new level.",
+  "dur": 1.53,
+  "attempt": 0
+ },
+ "en/pPlace_0": {
+  "text": "Put Doh on the staff!",
+  "score": 0.952,
+  "heard": "Put dough on the staff.",
+  "dur": 1.21,
+  "attempt": 0
+ },
+ "en/pKeys_0": {
+  "text": "Find Doh on the piano!",
+  "score": 0.955,
+  "heard": "Find dough on the piano!",
+  "dur": 1.99,
+  "attempt": 1
+ },
+ "en/thatIs_0": {
+  "text": "That one is Doh.",
+  "score": 0.938,
+  "heard": "That one is dough.",
+  "dur": 0.91,
+  "attempt": 0
+ },
+ "en/pPlace_1": {
+  "text": "Put Ray on the staff!",
+  "score": 1,
+  "heard": "Put Ray on the staff.",
+  "dur": 1.23,
+  "attempt": 0
+ },
+ "en/pKeys_1": {
+  "text": "Find Ray on the piano!",
+  "score": 1,
+  "heard": "Find Ray on the piano.",
+  "dur": 1.33,
+  "attempt": 0
+ },
+ "en/thatIs_1": {
+  "text": "That one is Ray.",
+  "score": 1,
+  "heard": "That one is Ray.",
+  "dur": 0.95,
+  "attempt": 1
+ },
+ "en/pPlace_2": {
+  "text": "Put Mee on the staff!",
+  "score": 0.974,
+  "heard": "Put me on the staff.",
+  "dur": 1.25,
+  "attempt": 0
+ },
+ "en/thatIs_2": {
+  "text": "That one is Mee.",
+  "score": 0.966,
+  "heard": "That one is me.",
+  "dur": 0.85,
+  "attempt": 0
+ },
+ "en/pPlace_3": {
+  "text": "Put Fah on the staff!",
+  "score": 0.974,
+  "heard": "Put Fa on the staff.",
+  "dur": 1.55,
+  "attempt": 3
+ },
+ "en/pKeys_3": {
+  "text": "Find Fah on the piano!",
+  "score": 0.976,
+  "heard": "Find Fa on the piano.",
+  "dur": 1.53,
+  "attempt": 2
+ },
+ "en/thatIs_3": {
+  "text": "That one is Fah.",
+  "score": 0.933,
+  "heard": "That one is far.",
+  "dur": 1.27,
+  "attempt": 1
+ },
+ "en/pPlace_4": {
+  "text": "Put Sol on the staff!",
+  "score": 0.952,
+  "heard": "puts soul on the staff.",
+  "dur": 1.43,
+  "attempt": 0
+ },
+ "en/pKeys_4": {
+  "text": "Find Sol on the piano!",
+  "score": 0.977,
+  "heard": "Find soul on the piano.",
+  "dur": 1.49,
+  "attempt": 0
+ },
+ "en/thatIs_4": {
+  "text": "That one is Sol.",
+  "score": 0.968,
+  "heard": "That one is soul.",
+  "dur": 0.97,
+  "attempt": 1
+ },
+ "en/pPlace_5": {
+  "text": "Put Lah on the staff!",
+  "score": 0.95,
+  "heard": "Put law on the staff.",
+  "dur": 1.31,
+  "attempt": 2
+ },
+ "en/pKeys_5": {
+  "text": "Find Lah on the piano!",
+  "score": 0.976,
+  "heard": "Find La on the piano.",
+  "dur": 1.53,
+  "attempt": 1
+ },
+ "en/thatIs_5": {
+  "text": "That one is Lah.",
+  "score": 0.966,
+  "heard": "That one is la.",
+  "dur": 1.29,
+  "attempt": 2
+ },
+ "en/pPlace_6": {
+  "text": "Put See on the staff!",
+  "score": 1,
+  "heard": "Put see on the staff.",
+  "dur": 1.45,
+  "attempt": 3
+ },
+ "en/pKeys_6": {
+  "text": "Find See on the piano!",
+  "score": 0.9,
+  "heard": "Find C on the piano.",
+  "dur": 1.55,
+  "attempt": 1
+ },
+ "en/thatIs_6": {
+  "text": "That one is See.",
+  "score": 0.857,
+  "heard": "That one is C.",
+  "dur": 1.23,
+  "attempt": 6
+ },
+ "sv/pick": {
+  "text": "Välj ett spel!",
+  "score": 1,
+  "heard": "Välj ett spel.",
+  "dur": 1.19,
+  "attempt": 0
+ },
+ "sv/gclef": {
+  "text": "G-klav",
+  "score": 1,
+  "heard": "G-klav.",
+  "dur": 1.03,
+  "attempt": 1
+ },
+ "sv/fclef": {
+  "text": "F-klav",
+  "score": 1,
+  "heard": "F-klav",
+  "dur": 1.23,
+  "attempt": 0
+ },
+ "sv/pName": {
+  "text": "Vilken not är det?",
+  "score": 1,
+  "heard": "Vilken not är det?",
+  "dur": 1.17,
+  "attempt": 0
+ },
+ "sv/pKeys_2": {
+  "text": "Hitta den här noten på pianot!",
+  "score": 1,
+  "heard": "Hitta den här noten på pianot.",
+  "dur": 1.69,
+  "attempt": 0
+ },
+ "sv/pPiano": {
+  "text": "Spela det här på ditt piano, och lyssna sedan!",
+  "score": 1,
+  "heard": "Spela det här på ditt piano och lyssna sedan!",
+  "dur": 2.43,
+  "attempt": 0
+ },
+ "sv/pHilo": {
+  "text": "Lyssna! Går den andra tonen upp eller ner?",
+  "score": 1,
+  "heard": "Lyssna, går den andra tonen upp eller ner?",
+  "dur": 2.39,
+  "attempt": 0
+ },
+ "sv/pEcho": {
+  "text": "Lyssna, och tryck sedan samma rytm!",
+  "score": 1,
+  "heard": "Lyssna och tryck sedan samma rytm.",
+  "dur": 2.45,
+  "attempt": 2
+ },
+ "sv/pRead": {
+  "text": "Tryck den här rytmen!",
+  "score": 1,
+  "heard": "Tryck den här rytmen.",
+  "dur": 1.45,
+  "attempt": 0
+ },
+ "sv/pWalk": {
+  "text": "Tryck i takt så att fågeln kan gå!",
+  "score": 1,
+  "heard": "Tryck i takt så att fågeln kan gå.",
+  "dur": 1.85,
+  "attempt": 0
+ },
+ "sv/good": {
+  "text": "Bra jobbat!",
+  "score": 1,
+  "heard": "Bra jobbat!",
+  "dur": 0.91,
+  "attempt": 0
+ },
+ "sv/again": {
+  "text": "Försök igen!",
+  "score": 1,
+  "heard": "Försök igen!",
+  "dur": 1.07,
+  "attempt": 0
+ },
+ "sv/turn": {
+  "text": "Din tur!",
+  "score": 1,
+  "heard": "Din tur.",
+  "dur": 0.99,
+  "attempt": 1
+ },
+ "sv/done": {
+  "text": "Bra gjort!",
+  "score": 1,
+  "heard": "Bra gjort!",
+  "dur": 1.07,
+  "attempt": 0
+ },
+ "sv/upSay": {
+  "text": "Den går upp!",
+  "score": 1,
+  "heard": "Den går upp!",
+  "dur": 1.07,
+  "attempt": 0
+ },
+ "sv/downSay": {
+  "text": "Den går ner!",
+  "score": 1,
+  "heard": "Den går ner.",
+  "dur": 1.01,
+  "attempt": 0
+ },
+ "sv/doneNew": {
+  "text": "Bra gjort! Ny nivå!",
+  "score": 1,
+  "heard": "Bra gjort, ny nivå!",
+  "dur": 1.55,
+  "attempt": 0
+ },
+ "sv/pPlace_0": {
+  "text": "Sätt do på notraderna!",
+  "score": 0.952,
+  "heard": "Sätt då på notraderna.",
+  "dur": 1.57,
+  "attempt": 7
+ },
+ "sv/pKeys_0": {
+  "text": "Hitta do på pianot!",
+  "score": 0.944,
+  "heard": "Hitta då på pianot.",
+  "dur": 1.45,
+  "attempt": 3
+ },
+ "sv/thatIs_0": {
+  "text": "Det där är do.",
+  "score": 0.923,
+  "heard": "Det där är då.",
+  "dur": 0.91,
+  "attempt": 7
+ },
+ "sv/pPlace_1": {
+  "text": "Sätt re på notraderna!",
+  "score": 0.93,
+  "heard": "Sätt det på notraderna.",
+  "dur": 1.63,
+  "attempt": 0
+ },
+ "sv/pKeys_1": {
+  "text": "Hitta re på pianot!",
+  "score": 0.919,
+  "heard": "Hitta det på pianot.",
+  "dur": 1.27,
+  "attempt": 4
+ },
+ "sv/thatIs_1": {
+  "text": "Det där är re.",
+  "score": 0.963,
+  "heard": "Det där är rea.",
+  "dur": 0.91,
+  "attempt": 0
+ },
+ "sv/pPlace_2": {
+  "text": "Sätt mi på notraderna!",
+  "score": 0.977,
+  "heard": "Sätt mig på notraderna.",
+  "dur": 1.61,
+  "attempt": 1
+ },
+ "sv/thatIs_2": {
+  "text": "Det där är mi.",
+  "score": 0.963,
+  "heard": "Det där är min.",
+  "dur": 0.99,
+  "attempt": 0
+ },
+ "sv/pPlace_3": {
+  "text": "Sätt fa på notraderna!",
+  "score": 0.977,
+  "heard": "Sätt far på notraderna.",
+  "dur": 1.51,
+  "attempt": 0
+ },
+ "sv/pKeys_3": {
+  "text": "Hitta fa på pianot!",
+  "score": 0.973,
+  "heard": "Hitta far på pianot.",
+  "dur": 1.39,
+  "attempt": 0
+ },
+ "sv/thatIs_3": {
+  "text": "Det där är fa.",
+  "score": 0.963,
+  "heard": "Det där är fan.",
+  "dur": 1.19,
+  "attempt": 0
+ },
+ "sv/pPlace_4": {
+  "text": "Sätt sol på notraderna!",
+  "score": 0.955,
+  "heard": "Sätt sol på nodraderna!",
+  "dur": 1.89,
+  "attempt": 2
+ },
+ "sv/pKeys_4": {
+  "text": "Hitta sol på pianot!",
+  "score": 1,
+  "heard": "Hitta sol på pianot.",
+  "dur": 1.51,
+  "attempt": 0
+ },
+ "sv/thatIs_4": {
+  "text": "Det där är sol.",
+  "score": 1,
+  "heard": "Det där är sol.",
+  "dur": 1.13,
+  "attempt": 0
+ },
+ "sv/pPlace_5": {
+  "text": "Sätt la på notraderna!",
+  "score": 0.976,
+  "heard": "Sättla på notraderna.",
+  "dur": 1.55,
+  "attempt": 0
+ },
+ "sv/pKeys_5": {
+  "text": "Hitta la på pianot!",
+  "score": 0.947,
+  "heard": "Hitta läpp på pianot.",
+  "dur": 1.45,
+  "attempt": 2
+ },
+ "sv/thatIs_5": {
+  "text": "Det där är la.",
+  "score": 0.963,
+  "heard": "Det där är law.",
+  "dur": 1.06,
+  "attempt": 0
+ },
+ "sv/pPlace_6": {
+  "text": "Sätt si på notraderna!",
+  "score": 0.977,
+  "heard": "Sätt sig på notraderna.",
+  "dur": 1.53,
+  "attempt": 2
+ },
+ "sv/pKeys_6": {
+  "text": "Hitta si på pianot!",
+  "score": 0.973,
+  "heard": "Hitta sig på pianot.",
+  "dur": 1.41,
+  "attempt": 0
+ },
+ "sv/thatIs_6": {
+  "text": "Det där är si.",
+  "score": 0.963,
+  "heard": "Det där är sig!",
+  "dur": 0.99,
+  "attempt": 3
+ },
+ "fr/pick": {
+  "text": "Choisis un jeu !",
+  "score": 1,
+  "heard": "choisis un jeu.",
+  "dur": 1.23,
+  "attempt": 1
+ },
+ "fr/gclef": {
+  "text": "Clé de sol",
+  "score": 0.952,
+  "heard": "Clé-de-soul",
+  "dur": 1.13,
+  "attempt": 0
+ },
+ "fr/fclef": {
+  "text": "Clé de fa",
+  "score": 1,
+  "heard": "Clé de Fa.",
+  "dur": 0.87,
+  "attempt": 0
+ },
+ "fr/pName": {
+  "text": "Quelle est cette note ?",
+  "score": 1,
+  "heard": "Quelle est cette note?",
+  "dur": 1.25,
+  "attempt": 0
+ },
+ "fr/pKeys_2": {
+  "text": "Trouve cette note sur le piano !",
+  "score": 1,
+  "heard": "Trouve cette note sur le piano.",
+  "dur": 1.75,
+  "attempt": 7
+ },
+ "fr/pPiano": {
+  "text": "Joue ceci sur ton piano, puis écoute !",
+  "score": 1,
+  "heard": "Joue ceci sur ton piano, puis écoute.",
+  "dur": 1.81,
+  "attempt": 1
+ },
+ "fr/pHilo": {
+  "text": "Écoute ! Le deuxième son monte ou descend ?",
+  "score": 1,
+  "heard": "Écoute, le deuxième son monte ou descend.",
+  "dur": 2.37,
+  "attempt": 0
+ },
+ "fr/pEcho": {
+  "text": "Écoute, puis tape le même rythme !",
+  "score": 1,
+  "heard": "Écoute, puis tape le même rythme.",
+  "dur": 1.97,
+  "attempt": 0
+ },
+ "fr/pRead": {
+  "text": "Tape ce rythme !",
+  "score": 0.815,
+  "heard": "Tape se ritme.",
+  "dur": 1.02,
+  "attempt": 2
+ },
+ "fr/pWalk": {
+  "text": "Tape en rythme pour faire marcher l'oiseau !",
+  "score": 0.965,
+  "heard": "Tape en rythme pour faire marcher un oiseau.",
+  "dur": 2.39,
+  "attempt": 2
+ },
+ "fr/good": {
+  "text": "Bravo !",
+  "score": 1,
+  "heard": "Bravo!",
+  "dur": 1.11,
+  "attempt": 0
+ },
+ "fr/again": {
+  "text": "Essaie encore !",
+  "score": 0.343,
+  "heard": "Et c'est encore!",
+  "dur": 0.91,
+  "attempt": 0
+ },
+ "fr/turn": {
+  "text": "C'est à toi !",
+  "score": 1,
+  "heard": "« C'est à toi. »",
+  "dur": 1.27,
+  "attempt": 0
+ },
+ "fr/done": {
+  "text": "Bien joué !",
+  "score": 1,
+  "heard": "Bien joué.",
+  "dur": 1.12,
+  "attempt": 0
+ },
+ "fr/upSay": {
+  "text": "Le son monte !",
+  "score": 1,
+  "heard": "Le son monte.",
+  "dur": 0.91,
+  "attempt": 3
+ },
+ "fr/downSay": {
+  "text": "Le son descend !",
+  "score": 1,
+  "heard": "Le son descend!",
+  "dur": 1.13,
+  "attempt": 2
+ },
+ "fr/doneNew": {
+  "text": "Bien joué ! Nouveau niveau !",
+  "score": 1,
+  "heard": "Bien joué! Nouveau niveau!",
+  "dur": 2.19,
+  "attempt": 0
+ },
+ "fr/pPlace_0": {
+  "text": "Pose do sur la portée !",
+  "score": 0.955,
+  "heard": "Pose doux sur la portée.",
+  "dur": 1.34,
+  "attempt": 2
+ },
+ "fr/pKeys_0": {
+  "text": "Trouve do sur le piano !",
+  "score": 0.936,
+  "heard": "Trouve douce sur le piano!",
+  "dur": 1.55,
+  "attempt": 1
+ },
+ "fr/thatIs_0": {
+  "text": "Ça, c'est do.",
+  "score": 0.909,
+  "heard": "Ça c'est du.",
+  "dur": 0.78,
+  "attempt": 4
+ },
+ "fr/pPlace_1": {
+  "text": "Pose ré sur la portée !",
+  "score": 0.923,
+  "heard": "Posé sur la portée.",
+  "dur": 1.59,
+  "attempt": 6
+ },
+ "fr/pKeys_1": {
+  "text": "Trouve ré sur le piano !",
+  "score": 0.933,
+  "heard": "Trove-race sur le piano.",
+  "dur": 1.63,
+  "attempt": 0
+ },
+ "fr/thatIs_1": {
+  "text": "Ça, c'est ré.",
+  "score": 0.833,
+  "heard": "Ça, c'est vrai?",
+  "dur": 1.02,
+  "attempt": 7
+ },
+ "fr/pPlace_2": {
+  "text": "Pose mi sur la portée !",
+  "score": 0.952,
+  "heard": "Pose-moi sur la porte!",
+  "dur": 1.74,
+  "attempt": 2
+ },
+ "fr/thatIs_2": {
+  "text": "Ça, c'est mi.",
+  "score": 1,
+  "heard": "Ça, c'est mi.",
+  "dur": 1.1,
+  "attempt": 1
+ },
+ "fr/pPlace_3": {
+  "text": "Pose fa sur la portée !",
+  "score": 0.93,
+  "heard": "Ose face sur la portée!",
+  "dur": 1.77,
+  "attempt": 1
+ },
+ "fr/pKeys_3": {
+  "text": "Trouve fa sur le piano !",
+  "score": 1.0,
+  "heard": "Trouve fa sur le piano.",
+  "dur": 1.81,
+  "attempt": 7
+ },
+ "fr/thatIs_3": {
+  "text": "Ça, c'est fa.",
+  "score": 1,
+  "heard": "Ça, c'est fa'!",
+  "dur": 1.13,
+  "attempt": 7
+ },
+ "fr/pPlace_4": {
+  "text": "Pose sol sur la portée !",
+  "score": 0.933,
+  "heard": "Pose seul sur la portée.",
+  "dur": 1.69,
+  "attempt": 5
+ },
+ "fr/pKeys_4": {
+  "text": "Trouve sol sur le piano !",
+  "score": 1,
+  "heard": "Trouve sol sur le piano.",
+  "dur": 1.57,
+  "attempt": 6
+ },
+ "fr/thatIs_4": {
+  "text": "Ça, c'est sol.",
+  "score": 1,
+  "heard": "Ça, c'est sol.",
+  "dur": 1.57,
+  "attempt": 6
+ },
+ "fr/pPlace_5": {
+  "text": "Pose la sur la portée !",
+  "score": 0.952,
+  "heard": "Ouse-la sur la portée!",
+  "dur": 1.65,
+  "attempt": 7
+ },
+ "fr/pKeys_5": {
+  "text": "Trouve la sur le piano !",
+  "score": 1,
+  "heard": "Trouve-la sur le piano!",
+  "dur": 2.07,
+  "attempt": 0
+ },
+ "fr/thatIs_5": {
+  "text": "Ça, c'est la.",
+  "score": 1,
+  "heard": "Ça, c'est là.",
+  "dur": 1.08,
+  "attempt": 1
+ },
+ "fr/pPlace_6": {
+  "text": "Pose si sur la portée !",
+  "score": 1.0,
+  "heard": "Pose si sur la portée.",
+  "dur": 1.49,
+  "attempt": 2
+ },
+ "fr/pKeys_6": {
+  "text": "Trouve si sur le piano !",
+  "score": 1,
+  "heard": "Trouve-si sur le piano.",
+  "dur": 1.53,
+  "attempt": 2
+ },
+ "fr/thatIs_6": {
+  "text": "Ça, c'est si.",
+  "score": 1,
+  "heard": "Ça c'est si.",
+  "dur": 0.91,
+  "attempt": 0
+ },
+ "it/pick": {
+  "text": "Scegli un gioco!",
+  "score": 1,
+  "heard": "Scegli un gioco.",
+  "dur": 0.97,
+  "attempt": 0
+ },
+ "it/gclef": {
+  "text": "Chiave di sol",
+  "score": 1,
+  "heard": "Chiave di Sol.",
+  "dur": 1.13,
+  "attempt": 0
+ },
+ "it/fclef": {
+  "text": "Chiave di fa",
+  "score": 1,
+  "heard": "Chiave di fa.",
+  "dur": 0.99,
+  "attempt": 2
+ },
+ "it/pName": {
+  "text": "Che nota è questa?",
+  "score": 1,
+  "heard": "Che nota è questa?",
+  "dur": 1.15,
+  "attempt": 0
+ },
+ "it/pKeys_2": {
+  "text": "Trova questa nota sul pianoforte!",
+  "score": 0.969,
+  "heard": "Prova questa nota sul pianoforte.",
+  "dur": 2.03,
+  "attempt": 0
+ },
+ "it/pPiano": {
+  "text": "Suona questo sul tuo pianoforte, poi ascolta!",
+  "score": 1,
+  "heard": "Suona questo sul tuo pianoforte, poi ascolta...",
+  "dur": 2.53,
+  "attempt": 2
+ },
+ "it/pHilo": {
+  "text": "Ascolta! Il secondo suono sale o scende?",
+  "score": 1,
+  "heard": "Ascolta, il secondo suono sale o scende?",
+  "dur": 2.43,
+  "attempt": 0
+ },
+ "it/pEcho": {
+  "text": "Ascolta, poi batti lo stesso ritmo!",
+  "score": 1,
+  "heard": "Ascolta poi, batti lo stesso ritmo.",
+  "dur": 2.21,
+  "attempt": 1
+ },
+ "it/pRead": {
+  "text": "Batti questo ritmo!",
+  "score": 1,
+  "heard": "Batti questo ritmo.",
+  "dur": 1.41,
+  "attempt": 1
+ },
+ "it/pWalk": {
+  "text": "Batti a tempo per far camminare l'uccellino!",
+  "score": 1,
+  "heard": "Batti a tempo per far camminare l'uccellino.",
+  "dur": 2.33,
+  "attempt": 0
+ },
+ "it/good": {
+  "text": "Ottimo!",
+  "score": 1,
+  "heard": "Ottimo.",
+  "dur": 0.99,
+  "attempt": 2
+ },
+ "it/again": {
+  "text": "Riprova!",
+  "score": 1,
+  "heard": "Riprova!",
+  "dur": 0.99,
+  "attempt": 2
+ },
+ "it/turn": {
+  "text": "Tocca a te!",
+  "score": 1,
+  "heard": "Tocca a te.",
+  "dur": 1.05,
+  "attempt": 1
+ },
+ "it/done": {
+  "text": "Ben fatto!",
+  "score": 1,
+  "heard": "Ben fatto.",
+  "dur": 1.19,
+  "attempt": 0
+ },
+ "it/upSay": {
+  "text": "Il suono sale!",
+  "score": 1,
+  "heard": "Il suono sale.",
+  "dur": 1.29,
+  "attempt": 0
+ },
+ "it/downSay": {
+  "text": "Il suono scende!",
+  "score": 1,
+  "heard": "Il suono scende.",
+  "dur": 1.23,
+  "attempt": 3
+ },
+ "it/doneNew": {
+  "text": "Ben fatto! Nuovo livello!",
+  "score": 1,
+  "heard": "Ben fatto, nuovo livello.",
+  "dur": 1.36,
+  "attempt": 0
+ },
+ "it/pPlace_0": {
+  "text": "Metti do sul pentagramma!",
+  "score": 1,
+  "heard": "Metti Do sul pentagramma.",
+  "dur": 1.69,
+  "attempt": 1
+ },
+ "it/pKeys_0": {
+  "text": "Trova do sul pianoforte!",
+  "score": 0.978,
+  "heard": "Trovado sul pianoforte.",
+  "dur": 1.63,
+  "attempt": 0
+ },
+ "it/thatIs_0": {
+  "text": "Quella è do.",
+  "score": 0.957,
+  "heard": "Quella è doc.",
+  "dur": 0.74,
+  "attempt": 0
+ },
+ "it/pPlace_1": {
+  "text": "Metti re sul pentagramma!",
+  "score": 1,
+  "heard": "Metti re sul pentagramma.",
+  "dur": 1.57,
+  "attempt": 5
+ },
+ "it/pKeys_1": {
+  "text": "Trova re sul pianoforte!",
+  "score": 0.933,
+  "heard": "Provare sul pianoforte.",
+  "dur": 2.01,
+  "attempt": 1
+ },
+ "it/thatIs_1": {
+  "text": "Quella è re.",
+  "score": 1,
+  "heard": "Quella è re.",
+  "dur": 0.99,
+  "attempt": 0
+ },
+ "it/pPlace_2": {
+  "text": "Metti mi sul pentagramma!",
+  "score": 0.979,
+  "heard": "Mettimi sul pentagramma!",
+  "dur": 1.49,
+  "attempt": 0
+ },
+ "it/thatIs_2": {
+  "text": "Quella è mi.",
+  "score": 1,
+  "heard": "Quella è mi...",
+  "dur": 1.05,
+  "attempt": 5
+ },
+ "it/pPlace_3": {
+  "text": "Metti fa sul pentagramma!",
+  "score": 1,
+  "heard": "Metti fa sul pentagramma.",
+  "dur": 1.65,
+  "attempt": 2
+ },
+ "it/pKeys_3": {
+  "text": "Trova fa sul pianoforte!",
+  "score": 1,
+  "heard": "Trova fa sul pianoforte.",
+  "dur": 1.69,
+  "attempt": 0
+ },
+ "it/thatIs_3": {
+  "text": "Quella è fa.",
+  "score": 1,
+  "heard": "Quella è fa.",
+  "dur": 1.11,
+  "attempt": 2
+ },
+ "it/pPlace_4": {
+  "text": "Metti sol sul pentagramma!",
+  "score": 0.98,
+  "heard": "Metti solo sul pentagramma.",
+  "dur": 1.81,
+  "attempt": 1
+ },
+ "it/pKeys_4": {
+  "text": "Trova sol sul pianoforte!",
+  "score": 1,
+  "heard": "Trova sol sul pianoforte",
+  "dur": 1.65,
+  "attempt": 0
+ },
+ "it/thatIs_4": {
+  "text": "Quella è sol.",
+  "score": 1,
+  "heard": "Quella è Sol.",
+  "dur": 1.21,
+  "attempt": 0
+ },
+ "it/pPlace_5": {
+  "text": "Metti la sul pentagramma!",
+  "score": 0.958,
+  "heard": "metti la sua pentagramma",
+  "dur": 1.34,
+  "attempt": 0
+ },
+ "it/pKeys_5": {
+  "text": "Trova la sul pianoforte!",
+  "score": 0.978,
+  "heard": "Trovala sul pianoforte.",
+  "dur": 1.67,
+  "attempt": 1
+ },
+ "it/thatIs_5": {
+  "text": "Quella è la.",
+  "score": 1,
+  "heard": "Quella è la...",
+  "dur": 1.21,
+  "attempt": 0
+ },
+ "it/pPlace_6": {
+  "text": "Metti si sul pentagramma!",
+  "score": 0.936,
+  "heard": "Mettici sul pentagramma",
+  "dur": 1.53,
+  "attempt": 0
+ },
+ "it/pKeys_6": {
+  "text": "Trova si sul pianoforte!",
+  "score": 1,
+  "heard": "«Trova sì sul pianoforte!»",
+  "dur": 1.7,
+  "attempt": 0
+ },
+ "it/thatIs_6": {
+  "text": "Quella è si.",
+  "score": 1,
+  "heard": "Quella è sì?",
+  "dur": 0.93,
+  "attempt": 0
+ },
+ "sv/pKeys2": {
+  "text": "Hitta den här noten på pianot!",
+  "score": 1.0,
+  "heard": "Hitta den här noten på pianot.",
+  "dur": 1.69,
+  "attempt": 0
+ },
+ "fr/pKeys2": {
+  "text": "Trouve cette note sur le piano !",
+  "score": 1.0,
+  "heard": "Trouve cette note sur le piano.",
+  "dur": 1.75,
+  "attempt": 7
+ },
+ "it/pKeys2": {
+  "text": "Trova questa nota sul pianoforte!",
+  "score": 0.969,
+  "heard": "Prova questa nota sul pianoforte.",
+  "dur": 2.03,
+  "attempt": 0
+ }
+}

@@ -1,0 +1,618 @@
+{
+ "en": [
+  {
+   "id": "pick",
+   "text": "Pick a game!"
+  },
+  {
+   "id": "gclef",
+   "text": "G clef"
+  },
+  {
+   "id": "fclef",
+   "text": "F clef"
+  },
+  {
+   "id": "pName",
+   "text": "Which note is this?"
+  },
+  {
+   "id": "pKeys2",
+   "text": "Find this note on the piano!"
+  },
+  {
+   "id": "pPiano",
+   "text": "Play this on your piano, then listen!"
+  },
+  {
+   "id": "pHilo",
+   "text": "Listen! Does the second sound go up or down?"
+  },
+  {
+   "id": "pEcho",
+   "text": "Listen, then tap the same rhythm!"
+  },
+  {
+   "id": "pRead",
+   "text": "Tap this rhythm!"
+  },
+  {
+   "id": "pWalk",
+   "text": "Tap along with the beat to help the bird walk!"
+  },
+  {
+   "id": "good",
+   "text": "Great!"
+  },
+  {
+   "id": "again",
+   "text": "Try again!"
+  },
+  {
+   "id": "turn",
+   "text": "Your turn!"
+  },
+  {
+   "id": "done",
+   "text": "Well done!"
+  },
+  {
+   "id": "upSay",
+   "text": "It goes up!"
+  },
+  {
+   "id": "downSay",
+   "text": "It goes down!"
+  },
+  {
+   "id": "doneNew",
+   "text": "Well done! New level!"
+  },
+  {
+   "id": "pPlace_0",
+   "text": "Put Doh on the staff!"
+  },
+  {
+   "id": "pKeys_0",
+   "text": "Find Doh on the piano!"
+  },
+  {
+   "id": "thatIs_0",
+   "text": "That one is Doh."
+  },
+  {
+   "id": "pPlace_1",
+   "text": "Put Ray on the staff!"
+  },
+  {
+   "id": "pKeys_1",
+   "text": "Find Ray on the piano!"
+  },
+  {
+   "id": "thatIs_1",
+   "text": "That one is Ray."
+  },
+  {
+   "id": "pPlace_2",
+   "text": "Put Mee on the staff!"
+  },
+  {
+   "id": "pKeys_2",
+   "text": "Find Mee on the piano!"
+  },
+  {
+   "id": "thatIs_2",
+   "text": "That one is Mee."
+  },
+  {
+   "id": "pPlace_3",
+   "text": "Put Fah on the staff!"
+  },
+  {
+   "id": "pKeys_3",
+   "text": "Find Fah on the piano!"
+  },
+  {
+   "id": "thatIs_3",
+   "text": "That one is Fah."
+  },
+  {
+   "id": "pPlace_4",
+   "text": "Put Sol on the staff!"
+  },
+  {
+   "id": "pKeys_4",
+   "text": "Find Sol on the piano!"
+  },
+  {
+   "id": "thatIs_4",
+   "text": "That one is Sol."
+  },
+  {
+   "id": "pPlace_5",
+   "text": "Put Lah on the staff!"
+  },
+  {
+   "id": "pKeys_5",
+   "text": "Find Lah on the piano!"
+  },
+  {
+   "id": "thatIs_5",
+   "text": "That one is Lah."
+  },
+  {
+   "id": "pPlace_6",
+   "text": "Put See on the staff!"
+  },
+  {
+   "id": "pKeys_6",
+   "text": "Find See on the piano!"
+  },
+  {
+   "id": "thatIs_6",
+   "text": "That one is See."
+  }
+ ],
+ "sv": [
+  {
+   "id": "pick",
+   "text": "Välj ett spel!"
+  },
+  {
+   "id": "gclef",
+   "text": "G-klav"
+  },
+  {
+   "id": "fclef",
+   "text": "F-klav"
+  },
+  {
+   "id": "pName",
+   "text": "Vilken not är det?"
+  },
+  {
+   "id": "pKeys2",
+   "text": "Hitta den här noten på pianot!"
+  },
+  {
+   "id": "pPiano",
+   "text": "Spela det här på ditt piano, och lyssna sedan!"
+  },
+  {
+   "id": "pHilo",
+   "text": "Lyssna! Går den andra tonen upp eller ner?"
+  },
+  {
+   "id": "pEcho",
+   "text": "Lyssna, och tryck sedan samma rytm!"
+  },
+  {
+   "id": "pRead",
+   "text": "Tryck den här rytmen!"
+  },
+  {
+   "id": "pWalk",
+   "text": "Tryck i takt så att fågeln kan gå!"
+  },
+  {
+   "id": "good",
+   "text": "Bra jobbat!"
+  },
+  {
+   "id": "again",
+   "text": "Försök igen!"
+  },
+  {
+   "id": "turn",
+   "text": "Din tur!"
+  },
+  {
+   "id": "done",
+   "text": "Bra gjort!"
+  },
+  {
+   "id": "upSay",
+   "text": "Den går upp!"
+  },
+  {
+   "id": "downSay",
+   "text": "Den går ner!"
+  },
+  {
+   "id": "doneNew",
+   "text": "Bra gjort! Ny nivå!"
+  },
+  {
+   "id": "pPlace_0",
+   "text": "Sätt do på notraderna!"
+  },
+  {
+   "id": "pKeys_0",
+   "text": "Hitta do på pianot!"
+  },
+  {
+   "id": "thatIs_0",
+   "text": "Det där är do."
+  },
+  {
+   "id": "pPlace_1",
+   "text": "Sätt re på notraderna!"
+  },
+  {
+   "id": "pKeys_1",
+   "text": "Hitta re på pianot!"
+  },
+  {
+   "id": "thatIs_1",
+   "text": "Det där är re."
+  },
+  {
+   "id": "pPlace_2",
+   "text": "Sätt mi på notraderna!"
+  },
+  {
+   "id": "pKeys_2",
+   "text": "Hitta mi på pianot!"
+  },
+  {
+   "id": "thatIs_2",
+   "text": "Det där är mi."
+  },
+  {
+   "id": "pPlace_3",
+   "text": "Sätt fa på notraderna!"
+  },
+  {
+   "id": "pKeys_3",
+   "text": "Hitta fa på pianot!"
+  },
+  {
+   "id": "thatIs_3",
+   "text": "Det där är fa."
+  },
+  {
+   "id": "pPlace_4",
+   "text": "Sätt sol på notraderna!"
+  },
+  {
+   "id": "pKeys_4",
+   "text": "Hitta sol på pianot!"
+  },
+  {
+   "id": "thatIs_4",
+   "text": "Det där är sol."
+  },
+  {
+   "id": "pPlace_5",
+   "text": "Sätt la på notraderna!"
+  },
+  {
+   "id": "pKeys_5",
+   "text": "Hitta la på pianot!"
+  },
+  {
+   "id": "thatIs_5",
+   "text": "Det där är la."
+  },
+  {
+   "id": "pPlace_6",
+   "text": "Sätt si på notraderna!"
+  },
+  {
+   "id": "pKeys_6",
+   "text": "Hitta si på pianot!"
+  },
+  {
+   "id": "thatIs_6",
+   "text": "Det där är si."
+  }
+ ],
+ "fr": [
+  {
+   "id": "pick",
+   "text": "Choisis un jeu !"
+  },
+  {
+   "id": "gclef",
+   "text": "Clé de sol"
+  },
+  {
+   "id": "fclef",
+   "text": "Clé de fa"
+  },
+  {
+   "id": "pName",
+   "text": "Quelle est cette note ?"
+  },
+  {
+   "id": "pKeys2",
+   "text": "Trouve cette note sur le piano !"
+  },
+  {
+   "id": "pPiano",
+   "text": "Joue ceci sur ton piano, puis écoute !"
+  },
+  {
+   "id": "pHilo",
+   "text": "Écoute ! Le deuxième son monte ou descend ?"
+  },
+  {
+   "id": "pEcho",
+   "text": "Écoute, puis tape le même rythme !"
+  },
+  {
+   "id": "pRead",
+   "text": "Tape ce rythme !"
+  },
+  {
+   "id": "pWalk",
+   "text": "Tape en rythme pour faire marcher l'oiseau !"
+  },
+  {
+   "id": "good",
+   "text": "Bravo !"
+  },
+  {
+   "id": "again",
+   "text": "Essaie encore !"
+  },
+  {
+   "id": "turn",
+   "text": "C'est à toi !"
+  },
+  {
+   "id": "done",
+   "text": "Bien joué !"
+  },
+  {
+   "id": "upSay",
+   "text": "Le son monte !"
+  },
+  {
+   "id": "downSay",
+   "text": "Le son descend !"
+  },
+  {
+   "id": "doneNew",
+   "text": "Bien joué ! Nouveau niveau !"
+  },
+  {
+   "id": "pPlace_0",
+   "text": "Pose do sur la portée !"
+  },
+  {
+   "id": "pKeys_0",
+   "text": "Trouve do sur le piano !"
+  },
+  {
+   "id": "thatIs_0",
+   "text": "Ça, c'est do."
+  },
+  {
+   "id": "pPlace_1",
+   "text": "Pose ré sur la portée !"
+  },
+  {
+   "id": "pKeys_1",
+   "text": "Trouve ré sur le piano !"
+  },
+  {
+   "id": "thatIs_1",
+   "text": "Ça, c'est ré."
+  },
+  {
+   "id": "pPlace_2",
+   "text": "Pose mi sur la portée !"
+  },
+  {
+   "id": "pKeys_2",
+   "text": "Trouve mi sur le piano !"
+  },
+  {
+   "id": "thatIs_2",
+   "text": "Ça, c'est mi."
+  },
+  {
+   "id": "pPlace_3",
+   "text": "Pose fa sur la portée !"
+  },
+  {
+   "id": "pKeys_3",
+   "text": "Trouve fa sur le piano !"
+  },
+  {
+   "id": "thatIs_3",
+   "text": "Ça, c'est fa."
+  },
+  {
+   "id": "pPlace_4",
+   "text": "Pose sol sur la portée !"
+  },
+  {
+   "id": "pKeys_4",
+   "text": "Trouve sol sur le piano !"
+  },
+  {
+   "id": "thatIs_4",
+   "text": "Ça, c'est sol."
+  },
+  {
+   "id": "pPlace_5",
+   "text": "Pose la sur la portée !"
+  },
+  {
+   "id": "pKeys_5",
+   "text": "Trouve la sur le piano !"
+  },
+  {
+   "id": "thatIs_5",
+   "text": "Ça, c'est la."
+  },
+  {
+   "id": "pPlace_6",
+   "text": "Pose si sur la portée !"
+  },
+  {
+   "id": "pKeys_6",
+   "text": "Trouve si sur le piano !"
+  },
+  {
+   "id": "thatIs_6",
+   "text": "Ça, c'est si."
+  }
+ ],
+ "it": [
+  {
+   "id": "pick",
+   "text": "Scegli un gioco!"
+  },
+  {
+   "id": "gclef",
+   "text": "Chiave di sol"
+  },
+  {
+   "id": "fclef",
+   "text": "Chiave di fa"
+  },
+  {
+   "id": "pName",
+   "text": "Che nota è questa?"
+  },
+  {
+   "id": "pKeys2",
+   "text": "Trova questa nota sul pianoforte!"
+  },
+  {
+   "id": "pPiano",
+   "text": "Suona questo sul tuo pianoforte, poi ascolta!"
+  },
+  {
+   "id": "pHilo",
+   "text": "Ascolta! Il secondo suono sale o scende?"
+  },
+  {
+   "id": "pEcho",
+   "text": "Ascolta, poi batti lo stesso ritmo!"
+  },
+  {
+   "id": "pRead",
+   "text": "Batti questo ritmo!"
+  },
+  {
+   "id": "pWalk",
+   "text": "Batti a tempo per far camminare l'uccellino!"
+  },
+  {
+   "id": "good",
+   "text": "Ottimo!"
+  },
+  {
+   "id": "again",
+   "text": "Riprova!"
+  },
+  {
+   "id": "turn",
+   "text": "Tocca a te!"
+  },
+  {
+   "id": "done",
+   "text": "Ben fatto!"
+  },
+  {
+   "id": "upSay",
+   "text": "Il suono sale!"
+  },
+  {
+   "id": "downSay",
+   "text": "Il suono scende!"
+  },
+  {
+   "id": "doneNew",
+   "text": "Ben fatto! Nuovo livello!"
+  },
+  {
+   "id": "pPlace_0",
+   "text": "Metti do sul pentagramma!"
+  },
+  {
+   "id": "pKeys_0",
+   "text": "Trova do sul pianoforte!"
+  },
+  {
+   "id": "thatIs_0",
+   "text": "Quella è do."
+  },
+  {
+   "id": "pPlace_1",
+   "text": "Metti re sul pentagramma!"
+  },
+  {
+   "id": "pKeys_1",
+   "text": "Trova re sul pianoforte!"
+  },
+  {
+   "id": "thatIs_1",
+   "text": "Quella è re."
+  },
+  {
+   "id": "pPlace_2",
+   "text": "Metti mi sul pentagramma!"
+  },
+  {
+   "id": "pKeys_2",
+   "text": "Trova mi sul pianoforte!"
+  },
+  {
+   "id": "thatIs_2",
+   "text": "Quella è mi."
+  },
+  {
+   "id": "pPlace_3",
+   "text": "Metti fa sul pentagramma!"
+  },
+  {
+   "id": "pKeys_3",
+   "text": "Trova fa sul pianoforte!"
+  },
+  {
+   "id": "thatIs_3",
+   "text": "Quella è fa."
+  },
+  {
+   "id": "pPlace_4",
+   "text": "Metti sol sul pentagramma!"
+  },
+  {
+   "id": "pKeys_4",
+   "text": "Trova sol sul pianoforte!"
+  },
+  {
+   "id": "thatIs_4",
+   "text": "Quella è sol."
+  },
+  {
+   "id": "pPlace_5",
+   "text": "Metti la sul pentagramma!"
+  },
+  {
+   "id": "pKeys_5",
+   "text": "Trova la sul pianoforte!"
+  },
+  {
+   "id": "thatIs_5",
+   "text": "Quella è la."
+  },
+  {
+   "id": "pPlace_6",
+   "text": "Metti si sul pentagramma!"
+  },
+  {
+   "id": "pKeys_6",
+   "text": "Trova si sul pianoforte!"
+  },
+  {
+   "id": "thatIs_6",
+   "text": "Quella è si."
+  }
+ ]
+}

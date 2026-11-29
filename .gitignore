@@ -1,0 +1,14 @@
+# Large tools that are downloaded or generated on this PC (not part of the app)
+tools/android/
+tools/android-app/node_modules/
+tools/android-app/android/
+tools/android-app/www/
+tools/android-app/build.log
+tools/tts/.venv/
+tools/tts/.python/
+tools/tts/.uv-cache/
+tools/tts/hf-cache/
+tools/tts/run.log
+
+# Local editor/assistant settings
+.claude/
