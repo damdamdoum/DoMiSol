@@ -432,7 +432,7 @@ const SW=`fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="
 const ICON={
  home:`<svg viewBox="0 0 24 24" ${SW}><path d="M3 11.5 12 4l9 7.5M6 10v10h12V10"/></svg>`,
  speak:`<svg viewBox="0 0 24 24" ${SW}><path d="M4 9.5v5h4l5 4v-13l-5 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>`,
- gear:`<svg viewBox="0 0 24 24" ${SW}><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2"/></svg>`,
+ gear:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
  mic:`<svg viewBox="0 0 24 24" ${SW}><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>`,
  ear:`<svg viewBox="0 0 24 24" ${SW}><path d="M7 10a5.5 5.5 0 0 1 11 0c0 3-3 4-3 6.5a3 3 0 0 1-5.5 1.6"/><path d="M10 10.5a2.5 2.5 0 0 1 5 0c0 1.2-1.5 1.6-1.5 3"/></svg>`,
  hand:`<svg viewBox="0 0 24 24" ${SW}><path d="M9 12V5a1.6 1.6 0 0 1 3.2 0v5.5l4.6 1.1a2.5 2.5 0 0 1 1.9 2.8L18 19a3 3 0 0 1-3 2h-3.2a3 3 0 0 1-2.4-1.2L5.5 15a1.6 1.6 0 0 1 2.4-2z"/></svg>`,
@@ -467,11 +467,10 @@ function home(){
   app.innerHTML=`<div class="home-top"><h1><span>DO</span> <span>MI</span> <span>SOL</span></h1>
     <button class="round who" id="who" aria-label="${t.who}">${birdFor(S.profiles[S.cur])}</button>
     <button class="round" id="gear" aria-label="${t.parents}">${ICON.gear}</button></div>
-   <div class="tiles t2">${GAMES.filter(g=>!g.clef).map(tile).join("")}</div>
    <div class="card hero">${staffSVG(hero.map((s,i)=>noteSVG(s,{x:178+i*60,cls:"tap-note"})).join(""))}
      <div class="clefs"><button class="round" data-c="g" aria-label="${t.gclef}" aria-pressed="${S.clef==="g"}"><svg viewBox="0 0 40 40"><text class="clef" x="11" y="29" font-size="23">&#x1D11E;</text></svg></button>
      <button class="round" data-c="f" aria-label="${t.fclef}" aria-pressed="${S.clef==="f"}"><svg viewBox="0 0 40 40"><text class="clef" x="7" y="46" font-size="38">&#x1D122;</text></svg></button></div></div>
-   <div class="tiles t2">${GAMES.filter(g=>g.clef).map(tile).join("")}</div>`;
+   <div class="tiles t2">${GAMES.map(tile).join("")}</div>`;
   app.querySelectorAll(".tap-note").forEach((n,i)=>n.onclick=()=>{tone(hero[i]);sayLater(t.thatIs.replace("{n}",noteSay(hero[i])),600);rehop(n)});
   app.querySelector("#who").onclick=()=>{audio();players()};
   app.querySelector("#gear").onclick=parents;
