@@ -149,12 +149,16 @@ i.beat{height:32px;min-width:0;border-radius:99px;border:4px solid var(--ink);ba
 .kb .key.ok{fill:var(--good)}.kb .key.no{fill:var(--coral)}
 .kb .key.hint{fill:#ffd23f}.kb .key.on{fill:var(--coral)}
 .staff .note.got ellipse{fill:var(--teal)}.staff .note.on ellipse{fill:var(--coral)}
-.staff .note.hollow ellipse{fill:var(--paper)}.staff .note.hollow.got ellipse{stroke:var(--teal)}.staff .note.hollow.on ellipse{stroke:var(--coral)}
+.staff .note.hollow ellipse{fill:none}.staff .note.hollow.got ellipse{stroke:var(--teal)}.staff .note.hollow.on ellipse{stroke:var(--coral)}
 .staff .note.nostem line{display:none}
+.staff .note.next ellipse{stroke:var(--coral)}.staff .ln.thick{stroke-width:9;stroke-linecap:butt}
+#sheet{display:flex;align-items:center}
 .staff .flag{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}.staff .dot{fill:var(--ink)}
 #sheet{width:100%;height:100%;min-height:0}
 .micb{position:absolute;top:8px;right:8px;width:46px;height:46px}.micb svg{width:24px;height:24px}
-.micb[aria-pressed=true]{background:var(--teal);color:#fff}.micb[aria-pressed=false]{opacity:.55}
+.micb[aria-pressed=true],.micbar[aria-pressed=true]{background:var(--teal);color:#fff}.micb[aria-pressed=false]{opacity:.55}.micbar[aria-pressed=false] svg{opacity:.4}
+.stage.fit{flex:none;padding:8px 6px}.stage.fit #sheet,.stage.fit .staff{height:auto}
+.answers.tall{flex:1;min-height:150px;align-items:flex-end}.answers.tall .kb{height:100%;max-height:300px}
 .micnote{position:absolute;bottom:6px;left:10px;right:10px;text-align:center;font-size:13px;font-weight:800}
 .barsrow{position:absolute;bottom:9px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
 .barsrow i{width:26px;height:8px;border-radius:99px;background:rgba(35,32,70,.16)}.barsrow i.now{background:var(--ink)}.barsrow i.done{background:var(--teal)}
@@ -712,38 +716,44 @@ function qSongs(){
   const t=T(),g=G,q=g.q,lv=g.level,song=SONGS[Math.floor((lv-1)/3)],stage=(lv-1)%3,shift=g.clef==="f"?-7:0;
   // stage 1: the first two bars, slowly; stage 2: all four bars; stage 3: all four bars, quicker
   const bars=song.bars.slice(0,stage?4:2).map(b=>b.split(" ").map(k=>({s:parseInt(k)+shift,d:SONG_LEN[k.slice(-1)]||1})));
-  const flat=[];bars.forEach((b,bi)=>{let o=0,x=140;b.forEach(nt=>{flat.push({s:nt.s,d:nt.d,bar:bi,o,x});o+=nt.d;x+=Math.max(46,nt.d*52)})});
+  // the whole song is on screen: two bars on each line, drawn at half the size of the other games' staff
+  const PER=2,BARW=290,LINEH=275,lines=Math.ceil(bars.length/PER),flat=[];
+  bars.forEach((b,bi)=>{let o=0,x=158+(bi%PER)*BARW;b.forEach(nt=>{flat.push({s:nt.s,d:nt.d,bar:bi,o,x,line:Math.floor(bi/PER)});o+=nt.d;x+=Math.max(56,nt.d*62)})});
   const beat=[850,700,540][stage],hints=q===0||(q===1&&stage===0);
   const ui=shell(esc(song.name[S.lang]),t.pSongs);
-  ui.stage.innerHTML=`<div id="sheet"></div><div class="barsrow">${bars.map(()=>"<i></i>").join("")}</div><button class="round micb" id="mic" aria-label="${t.mic}">${ICON.mic}</button>`;
-  ui.answers.innerHTML=keyboard(C().kb);
-  const sheet=ui.stage.querySelector("#sheet"),pills=[...ui.stage.querySelectorAll(".barsrow i")],keys=[...ui.answers.querySelectorAll(".key")];
-  let at=0,missed=false,mode="wait",run=0,shown=-1;
-  const alive=()=>g===G&&g.q===q&&sheet.isConnected;
-  const noteEl=i=>sheet.querySelector(".n"+i);
-  function show(bi){
-    pills.forEach((p,k)=>p.className=k<bi?"done":k===bi?"now":"");
-    if(bi===shown)return;shown=bi;
-    sheet.innerHTML=staffSVG(flat.map((nt,i)=>{
-      if(nt.bar!==bi)return "";
+  let svg="";
+  for(let li=0;li<lines;li++){
+    let inner="";for(let p=2;p<=10;p+=2)inner+=`<line class="ln" x1="14" x2="706" y1="${Y(p)}" y2="${Y(p)}"/>`;
+    inner+=`<text class="clef" x="20" y="${C().cy}" font-size="150">${C().glyph}</text>`;
+    for(let k=1;k<=PER&&li*PER+k<=bars.length;k++){const x=116+k*BARW,end=li*PER+k===bars.length;
+      inner+=`<line class="ln" x1="${x}" x2="${x}" y1="${Y(10)}" y2="${Y(2)}"/>`+(end?`<line class="ln thick" x1="${x-12}" x2="${x-12}" y1="${Y(10)}" y2="${Y(2)}"/>`:"")}
+    flat.forEach((nt,i)=>{
+      if(nt.line!==li)return;
       const x=nt.x,pos=nt.s-C().base,y=Y(pos),up=pos<6;
-      let extra="";
-      if(nt.d===1.5)extra=`<circle class="dot" cx="${x+36}" cy="${y-(pos%2?0:9)}" r="5.500"/>`;
-      if(nt.d===.5)extra=up?`<path class="flag" d="M${x+19} ${y-98}q28 24 12 54"/>`:`<path class="flag" d="M${x-19} ${y+98}q28 -24 12 -54"/>`;
-      return noteAt(pos,{x,cls:"n"+i+(nt.d>=2?" hollow":"")+(nt.d===4?" nostem":"")})+extra;
-    }).join(""));
+      if(nt.d===1.5)inner+=`<circle class="dot" cx="${x+36}" cy="${y-(pos%2?0:9)}" r="5.500"/>`;
+      if(nt.d===.5)inner+=up?`<path class="flag" d="M${x+19} ${y-98}q28 24 12 54"/>`:`<path class="flag" d="M${x-19} ${y+98}q28 -24 12 -54"/>`;
+      inner+=noteAt(pos,{x,cls:"n"+i+(nt.d>=2?" hollow":"")+(nt.d===4?" nostem":"")});
+    });
+    svg+=`<g transform="translate(0 ${li*LINEH-30})">${inner}</g>`;
   }
+  ui.stage.innerHTML=`<div id="sheet"><svg class="staff" viewBox="0 0 720 ${lines*LINEH+20}" role="img">${svg}</svg></div>`;
+  ui.stage.classList.add("fit");ui.answers.classList.add("tall");
+  app.querySelector("#speak").insertAdjacentHTML("beforebegin",`<button class="round micbar" id="mic" aria-label="${t.mic}">${ICON.mic}</button>`);
+  ui.answers.innerHTML=keyboard(C().kb).replace("<svg ",`<svg preserveAspectRatio="none" `);
+  const sheet=ui.stage.querySelector("#sheet"),keys=[...ui.answers.querySelectorAll(".key")],els=flat.map((_,i)=>sheet.querySelector(".n"+i));
+  let at=0,missed=false,mode="wait",run=0;
+  const alive=()=>g===G&&g.q===q&&sheet.isConnected;
   function mark(){
-    flat.forEach((nt,i)=>{const e=noteEl(i);if(e)e.classList.toggle("got",mode!=="demo"&&i<at)});
+    els.forEach((e,i)=>{e.classList.remove("on");e.classList.toggle("got",mode!=="demo"&&i<at);e.classList.toggle("next",mode==="play"&&i===at)});
     keys.forEach(k=>{k.classList.remove("on");k.classList.toggle("hint",hints&&mode==="play"&&at<flat.length&&+k.dataset.step===flat[at].s)});
   }
-  function yourTurn(speak){mode="play";at=0;missed=false;shown=-1;show(0);mark();if(speak)say(t.turn)}
+  function yourTurn(speak){mode="play";at=0;missed=false;mark();if(speak)say(t.turn)}
   async function demo(pre){
-    const r=++run;mode="demo";at=0;shown=-1;show(0);mark();
+    const r=++run;mode="demo";at=0;mark();
     await pre;await wait(400);if(!alive()||r!==run)return;
     flat.forEach((nt,i)=>setTimeout(()=>{
-      if(!alive()||r!==run)return;tone(nt.s,0,nt.d*beat/1000);show(nt.bar);
-      sheet.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));const e=noteEl(i);if(e)e.classList.add("on");
+      if(!alive()||r!==run)return;tone(nt.s,0,nt.d*beat/1000);
+      els.forEach((e,k)=>e.classList.toggle("on",k===i));
       keys.forEach(k=>k.classList.toggle("on",+k.dataset.step===nt.s));
     },(nt.bar*4+nt.o)*beat));
     await wait(bars.length*4*beat+350);if(!alive()||r!==run)return;
@@ -753,11 +763,10 @@ function qSongs(){
   function played(same,key){
     if(mode!=="play"||g.locked||!alive())return;
     if(same){
-      const e=noteEl(at);if(e){e.classList.add("got");rehop(e)}
+      rehop(els[at]);
       if(key){key.classList.add("ok");setTimeout(()=>key.classList.remove("ok"),250)}
       missed=false;at++;
       if(at>=flat.length){mode="done";mark();Mic.cb=null;sayLater(t.good,500);return right(1700)}
-      if(flat[at].bar!==shown){const nb=flat[at].bar;setTimeout(()=>{if(alive()&&mode==="play"&&at<flat.length&&flat[at].bar===nb){show(nb);mark()}},260)}
       mark();
     }else{
       if(key){key.classList.add("no");setTimeout(()=>key.classList.remove("no"),400)}
@@ -769,7 +778,7 @@ function qSongs(){
     e.preventDefault();if(mode!=="play"||g.locked)return;const st=+k.dataset.step;holdTone(e,st,3);
     played(mod7(st)===mod7(flat[at].s),k);
   }));
-  useMic(ui.stage.querySelector("#mic"),m=>{if(mode==="play"&&at<flat.length)played((m-midi(flat[at].s))%12===0,null)},S.mic===true);
+  useMic(app.querySelector("#mic"),m=>{if(mode==="play"&&at<flat.length)played((m-midi(flat[at].s))%12===0,null)},S.mic===true);
   g.rehear=()=>{if(mode==="play")demo(wait(1500))};
   if(q===0)demo(say(t.pSongs));else yourTurn(true);
 }
