@@ -47,6 +47,7 @@ button:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
 .dots i{width:14px;height:14px;border-radius:99px;background:var(--mute);transition:width .2s}
 .dots i.done{background:var(--good)}
 .dots i.now{background:var(--ink);width:30px}
+.dots.many{gap:5px}.dots.many i{width:10px;height:10px}.dots.many i.now{width:20px}
 
 h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,10vw,50px);line-height:1;letter-spacing:-.01em;text-wrap:balance}
 h1 span:nth-child(1){color:#e63946} h1 span:nth-child(2){color:#e8590c} h1 span:nth-child(3){color:#6c5ce7}
@@ -254,12 +255,20 @@ const L={
   who:"Chi gioca?",player:"Giocatore",addPlayer:"Nuovo giocatore",delPlayer:"Rimuovi questo giocatore",del2:"Tocca di nuovo per rimuovere",pname:"Nome",reset:"Cancella i progressi",reset2:"Tocca di nuovo per cancellare",close:"Fatto",home:"Inizio",replay:"Gioca ancora",next:"Livello successivo",hear:"Ascolta",slower:"Più lento",faster:"Più veloce",update:"Cerca aggiornamenti",checking:"Ricerca…",upToDate:"Hai l'ultima versione",updating:"Aggiornamento…",noNet:"Nessuna connessione. Riprova più tardi.",version:"Versione"}
 };
 const GAMES=[
- {id:"echo",color:"var(--coral)",max:5},{id:"read",color:"#e8590c",max:5},
- {id:"place",color:"var(--violet)",max:5,clef:1},{id:"nameit",color:"var(--sky)",max:5,clef:1},{id:"keys",color:"#2a9d5c",max:6,clef:1},{id:"piano",color:"#d6498f",max:5,clef:1},{id:"songs",color:"#3d5a80",max:39,clef:1}];
+ {id:"echo",color:"var(--coral)",max:21},{id:"read",color:"#e8590c",max:21},
+ {id:"place",color:"var(--violet)",max:21,clef:1},{id:"nameit",color:"var(--sky)",max:21,clef:1},{id:"keys",color:"#2a9d5c",max:21,clef:1},{id:"piano",color:"#d6498f",max:21,clef:1},{id:"songs",color:"#3d5a80",max:39,clef:1}];
+/* What each of the 21 levels of the note games asks for: n = how many different notes, q = how many questions (5 where not given), len = notes in a row.
+   From level MIX on, each question is in the G clef or the F clef at random. */
+const MIX=18;
+const LV={
+ nameit:{n:[3,4,5,6,7,7,7,8,9,10,11,11,11,11,11,11,11,11,11,11,11],q:[5,5,5,5,5,6,7,5,5,5,5,6,7,8,9,10,12,6,7,8,10]},
+ place:{n:[3,4,5,6,7,5,6,7,7,7,7,7,7,7,7,7,7,7,7,7,7],q:[5,5,5,5,5,6,6,6,7,8,9,10,6,7,8,9,10,6,7,8,10]},
+ keys:{n:[3,5,7,3,5,7,7,8,9,10,11,11,11,11,11,11,11,11,11,11,11],q:[5,5,5,5,5,5,7,5,5,5,5,6,7,8,9,10,12,6,7,8,10]},
+ piano:{n:[3,5,7,3,5,7,5,7,9,5,7,9,11,7,9,11,11,11,11,11,11],len:[1,1,1,2,2,2,3,3,3,4,4,4,4,5,5,5,5,5,5,5,5]}};
 /* A note is a "step": 0 = middle DO, 1 = RE above it, -1 = SI below it. base = step drawn at staff position 0. */
 const CLEF={
- g:{cy:222,base:0,lo:0,hi:10,glyph:"&#x1D11E;",pool:[0,1,2,3,4,5,6],kb:0},
- f:{cy:213,base:-12,lo:2,hi:12,glyph:"&#x1D122;",pool:[0,-1,-2,-3,-4,-5,-6],kb:-7}};
+ g:{cy:222,base:0,lo:0,hi:10,glyph:"&#x1D11E;",pool:[0,1,2,3,4,5,6,7,8,9,10],kb:0},
+ f:{cy:213,base:-12,lo:2,hi:12,glyph:"&#x1D122;",pool:[0,-1,-2,-3,-4,-5,-6,-7,-8,-9,-10],kb:-7}};
 
 /* ---------- saved state ---------- */
 const fresh=()=>({lang:"en",voice:true,clef:"g",games:{}});
@@ -457,12 +466,14 @@ const TILE_ART={
 };
 
 /* ---------- home ---------- */
-const isOpen=(def,p,n)=>def.id==="songs"?((n-1)%3===0||((p.best||{})[n-1]||0)>=2):n<=p.level;
+// A level is open when the one before it has 2 stars (in Play a song, each song's first level is always open).
+const isOpen=(def,p,n)=>n===1||(def.id==="songs"&&(n-1)%3===0)||((p.best||{})[n-1]||0)>=2;
+const levelOf=(def,p)=>{let n=1;while(n<def.max&&isOpen(def,p,n+1))n++;return n};
 const starsWon=p=>Object.values(p.best||{}).reduce((a,b)=>a+b,0); // best stars of every level added up
 function home(){
   if(freshVersion){freshVersion=false;location.reload();return}
   G=null;Mic.stop();const t=T();document.documentElement.lang=S.lang;
-  const tile=g=>{const p=prog(progKey(g)),won=starsWon(p);return `<button class="tile${g.id==="songs"?" full":""}" data-g="${g.id}" style="--c:${g.color}">${TILE_ART[g.id]}<span>${t[g.id]}</span><small>★ ${won}/${g.max*3}${g.id==="songs"?"":" · "+t.level+" "+p.level}</small></button>`};
+  const tile=g=>{const p=prog(progKey(g)),won=starsWon(p);return `<button class="tile${g.id==="songs"?" full":""}" data-g="${g.id}" style="--c:${g.color}">${TILE_ART[g.id]}<span>${t[g.id]}</span><small>★ ${won}/${g.max*3}${g.id==="songs"?"":" · "+t.level+" "+levelOf(g,p)}</small></button>`};
   const hero=S.clef==="f"?[-7,-5,-3]:[0,2,4];
   app.innerHTML=`<div class="home-top"><h1><span>DO</span> <span>MI</span> <span>SOL</span></h1>
     <button class="round who" id="who" aria-label="${t.who}">${birdFor(S.profiles[S.cur])}</button>
@@ -515,7 +526,7 @@ function levels(id){
   G=null;Mic.stop();const t=T(),def=GAMES.find(g=>g.id===id),p=prog(progKey(def)),best=p.best||{};
   app.innerHTML=`<div class="bar"><button class="round" id="home" aria-label="${t.home}">${ICON.home}</button><h2 class="ltitle">${t[id]}</h2>
      ${def.clef?`<span class="round lclef"><svg viewBox="0 0 40 40">${S.clef==="g"?'<text class="clef" x="11" y="29" font-size="23">&#x1D11E;</text>':'<text class="clef" x="7" y="46" font-size="38">&#x1D122;</text>'}</svg></span>`:""}</div>
-   <div class="lgrid${id==="songs"?" s3":""}">${Array.from({length:def.max},(_,i)=>{const n=i+1,open=isOpen(def,p,n);
+   <div class="lgrid s3">${Array.from({length:def.max},(_,i)=>{const n=i+1,open=isOpen(def,p,n);
      return `${id==="songs"&&i%3===0?`<h3 class="lsong">${esc(SONGS[i/3].name[S.lang])}</h3>`:""}<button class="lvl" data-l="${n}" aria-label="${t.level} ${n}" ${open?"":"disabled"} style="--c:${def.color}"><b>${open?n:ICON.lock}</b><span class="mini">${[1,2,3].map(k=>ICON.star(k<=(best[n]||0))).join("")}</span></button>`}).join("")}</div>`;
   app.querySelector("#home").onclick=home;
   app.querySelectorAll(".lvl").forEach(b=>b.onclick=()=>{audio();startGame(id,+b.dataset.l)});
@@ -545,13 +556,13 @@ function players(){
 /* ---------- round engine ---------- */
 function startGame(id,level){
   const def=GAMES.find(g=>g.id===id),key=progKey(def);
-  G={id,def,key,clef:S.clef,level:level||prog(key).level,q:0,total:id==="songs"?3:5,mistakes:0,last:null};
+  G={id,def,key,clef:S.clef,level:level||prog(key).level,q:0,total:id==="songs"?3:(LV[id]&&LV[id].q&&LV[id].q[(level||1)-1])||5,mistakes:0,last:null,mix:!!LV[id]&&(level||1)>=MIX};
   nextQ();
 }
 function shell(promptHTML,spoken){
   const t=T();
   app.innerHTML=`<div class="bar"><button class="round" id="home" aria-label="${t.home}">${ICON.home}</button>
-    <div class="dots">${Array.from({length:G.total},(_,i)=>`<i class="${i<G.q?"done":i===G.q?"now":""}"></i>`).join("")}</div>
+    <div class="dots${G.total>8?" many":""}">${Array.from({length:G.total},(_,i)=>`<i class="${i<G.q?"done":i===G.q?"now":""}"></i>`).join("")}</div>
     <button class="round" id="speak" aria-label="${t.hear}">${ICON.speak}</button></div>
    <p class="prompt"><span>${promptHTML}</span></p><div class="card stage" id="stage"></div><div class="answers" id="answers"></div>`;
   app.querySelector("#home").onclick=()=>{stopVoice();home()};
@@ -559,7 +570,7 @@ function shell(promptHTML,spoken){
   return {stage:app.querySelector("#stage"),answers:app.querySelector("#answers")};
 }
 function nextQ(){
-  if(!G)return;if(G.q>=G.total)return finish();G.rehear=null;G.soundOnly=false;
+  if(!G)return;if(G.q>=G.total)return finish();G.rehear=null;G.soundOnly=false;if(G.mix)G.clef=pick(["g","f"]);
   ({echo:()=>qRhythm(false),read:()=>qRhythm(true),place:qPlace,nameit:qName,keys:qKeys,piano:qPiano,songs:qSongs})[G.id]();
 }
 async function right(delay=1300){const g=G;g.locked=true;jingle(true);await wait(delay);if(g!==G)return;g.q++;g.locked=false;nextQ()}
@@ -568,7 +579,7 @@ function finish(){
   const g=G,t=T(),p=prog(g.key),stars=g.mistakes===0?3:g.mistakes<=2?2:1;
   const song=g.id==="songs",had=(p.best||{})[g.level]||0;
   p.stars+=stars;(p.best=p.best||{})[g.level]=Math.max(had,stars);
-  const up=song?stars>=2&&had<2&&g.level%3!==0:stars>=2&&g.level===p.level&&p.level<g.def.max;if(up&&!song)p.level++;
+  const up=stars>=2&&had<2&&g.level<g.def.max&&(!song||g.level%3!==0);p.level=levelOf(g.def,p);
   const more=g.level<g.def.max&&(!song||g.level%3!==0)&&isOpen(g.def,p,g.level+1);save();G=null;Mic.stop();
   app.innerHTML=`<div class="card stage finish">${ICON.bird}<div class="stars">${[1,2,3].map(i=>ICON.star(i<=stars)).join("")}</div>
     <h2>${t.done}</h2>${up?`<p>${t.newLevel}</p>`:""}</div>
@@ -576,7 +587,8 @@ function finish(){
   [7,9,11,14].forEach((s,i)=>tone(s,i*.14,.7));sayLater(t.done+(up?" "+t.newLevel:""),900);
   app.querySelector("#again").onclick=()=>startGame(g.id,g.level);app.querySelector("#next").onclick=()=>startGame(g.id,g.level+1);app.querySelector("#home").onclick=home;
 }
-const pool=n=>C().pool.slice(0,Math.min(7,n));
+const pool=n=>C().pool.slice(0,n); // the first n notes of the clef: one octave from middle DO, then on into the next
+const lvl=k=>LV[G.id][k][G.level-1];
 function pickNote(p){
   let s;do{s=(p.length>3&&Math.random()<.35)?p[p.length-1]:pick(p)}while(s===G.last&&p.length>1);
   return G.last=s;
@@ -585,19 +597,19 @@ const chip=s=>`<b>${noteName(s)}</b>`;
 
 /* ---------- game: name the note ---------- */
 function qName(){
-  const t=T(),p=pool(2+G.level),s=pickNote(p),ui=shell(t.pName,t.pName);
+  const t=T(),p=pool(lvl("n")),s=pickNote(p),ui=shell(t.pName,t.pName);
   ui.stage.innerHTML=staffSVG(noteSVG(s));
   if(G.q===0)say(t.pName);
-  p.slice().sort((a,b)=>mod7(a)-mod7(b)).forEach(k=>{
+  [...new Set(p.map(mod7))].sort((a,b)=>a-b).forEach(k=>{
     const b=document.createElement("button");b.className="big";b.textContent=noteName(k);
-    b.onclick=()=>{if(G.locked)return;if(k===s){tone(s);sayLater(t.thatIs.replace("{n}",noteSay(s)),1300);right(2700)}else{b.disabled=true;wrong(ui.stage.firstChild)}};
+    b.onclick=()=>{if(G.locked)return;if(k===mod7(s)){tone(s);sayLater(t.thatIs.replace("{n}",noteSay(s)),1300);right(2700)}else{b.disabled=true;wrong(ui.stage.firstChild)}};
     ui.answers.appendChild(b);
   });
 }
 
 /* ---------- game: place the note ---------- */
 function qPlace(){
-  const t=T(),c=C(),s=pickNote(pool(2+G.level)),spoken=t.pPlace.replace("{n}",noteSay(s)),ui=shell(t.pPlace.replace("{n}",chip(s)),spoken);
+  const t=T(),c=C(),s=pickNote(pool(lvl("n"))),hintAfter=G.level<=5?2:G.level<=12?3:99,spoken=t.pPlace.replace("{n}",noteSay(s)),ui=shell(t.pPlace.replace("{n}",chip(s)),spoken);
   ui.stage.innerHTML=staffSVG('<g class="pv"></g><g class="put"></g>');ui.answers.innerHTML=`<div class="phase">${ICON.hand}</div>`;
   const svg=ui.stage.firstChild,pv=svg.querySelector(".pv"),put=svg.querySelector(".put");let tries=0,cur=null;
   say(spoken);
@@ -605,7 +617,7 @@ function qPlace(){
   const posAt=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());return Math.max(c.lo,Math.min(c.hi,Math.round((220-p.y)/18)+2))};
   const show=e=>{if(!G||G.locked)return;const p=posAt(e);if(p!==cur){cur=p;pv.innerHTML=noteAt(p)}};
   const clear=()=>{cur=null;pv.innerHTML=""};
-  const hint=()=>tries>=2?noteSVG(s,{cls:"ghost"}):"";
+  const hint=()=>tries>=hintAfter?noteSVG(s,{cls:"ghost"}):"";
   svg.addEventListener("pointerdown",e=>{e.preventDefault();try{svg.setPointerCapture(e.pointerId)}catch(_){}show(e)});
   svg.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||e.buttons)show(e)});
   svg.addEventListener("pointerleave",e=>{if(!e.buttons)clear()});
@@ -621,7 +633,7 @@ function qPlace(){
 
 /* ---------- game: find the key ---------- */
 function qKeys(){
-  const t=T(),staffMode=G.level>3,s=pickNote(pool([3,5,7][(G.level-1)%3]));
+  const t=T(),staffMode=G.level>3,s=pickNote(pool(lvl("n")));
   const spoken=staffMode?t.pKeys2:t.pKeys.replace("{n}",noteSay(s));
   const ui=shell(staffMode?t.pKeys2:t.pKeys.replace("{n}",chip(s)),spoken),kb=keyboard(C().kb);
   if(staffMode){ui.stage.innerHTML=staffSVG(noteSVG(s));ui.answers.innerHTML=kb}else{ui.stage.innerHTML=kb;ui.stage.style.padding="18px"}
@@ -688,9 +700,10 @@ function useMic(btn,heard,auto,onState){
 
 /* ---------- game: play it on your piano (the microphone checks the notes) ---------- */
 function qPiano(){
-  const t=T(),g=G,q=g.q,lv=g.level,n=lv<4?1:lv===4?3:4,p=pool([3,5,7,5,7][lv-1]).sort((a,b)=>a-b);
+  const t=T(),g=G,q=g.q,lv=g.level,n=lvl("len"),p=pool(lvl("n")).sort((a,b)=>a-b);
   let i,mel;do{i=Math.floor(Math.random()*p.length);mel=[p[i]];
-    while(mel.length<n){i=Math.max(0,Math.min(p.length-1,i+pick([-1,1,1,-1,0])));mel.push(p[i])}
+    const moves=lv>=19?[-3,-2,-1,1,2,3]:lv>=15?[-2,-1,-1,1,1,2]:[-1,1,1,-1,0]; // steps at first, then leaps
+    while(mel.length<n){i=Math.max(0,Math.min(p.length-1,i+pick(moves)));mel.push(p[i])}
   }while(mel.join()===g.last);g.last=mel.join();
   const ui=shell(t.pPiano,t.pPiano);
   ui.stage.innerHTML=staffSVG(mel.map((s,k)=>noteSVG(s,{x:n===1?215:140+k*(180/(n-1))})).join(""))+`<button class="round micb" id="mic" aria-label="${t.mic}">${ICON.mic}</button><p class="micnote" hidden>${t.noMic}</p>`;
@@ -804,19 +817,49 @@ function qSongs(){
 
 /* ---------- games: echo the rhythm / read the rhythm ---------- */
 const TEMPOS=[920,770,640,540,450]; // ms per beat, slow to fast; S.tempo picks one
-const BARS_A=[[1,1,1,1],[1,1,2],[2,1,1],[2,2],[1,2,1]];
-const BARS_B=[[1,1,.5,.5,1],[.5,.5,1,1,1],[1,.5,.5,1,1],[.5,.5,1,.5,.5,1],[.5,.5,.5,.5,1,1],[.5,.5,1,2],[1,.5,.5,2]];
+/* One bar is a list of note lengths in beats that add up to 4: 1 = quarter, 2 = half, .5 = eighth, 1.5 = dotted quarter, 3 = dotted half, 4 = whole. */
+const BARS_A=[[1,1,1,1],[1,1,2],[2,1,1],[2,2],[1,2,1]];                                                            // quarters and halves
+const BARS_B=[[1,1,.5,.5,1],[.5,.5,1,1,1],[1,.5,.5,1,1],[.5,.5,1,.5,.5,1],[.5,.5,.5,.5,1,1],[.5,.5,1,2],[1,.5,.5,2]]; // with pairs of eighths
+const BARS_C=[[4],[3,1],[1,3],[2,2],[1,1,2]];                                                                      // long notes
+const BARS_D=[[1.5,.5,1,1],[1.5,.5,2],[1,1,1.5,.5],[2,1.5,.5],[1.5,.5,1.5,.5]];                                    // dotted quarter + eighth
+const BARS_E=[[.5,1,.5,1,1],[1,.5,1,.5,1],[.5,1,.5,2],[1,1,.5,1,.5]];                                              // off the beat (eighth, quarter, eighth)
 function rhythmBars(level){
-  const a=()=>pick(BARS_A),b=()=>pick(BARS_B);
-  if(level<=1)return [a()];if(level===2)return [b()];if(level===3)return [a(),a()];if(level===4)return [b(),pick([a,b])()];
-  const x=a();return [x,b(),x,a()];
+  const a=()=>pick(BARS_A),b=()=>pick(BARS_B),c=()=>pick(BARS_C),d=()=>pick(BARS_D),e=()=>pick(BARS_E),any=()=>pick([a,b,c,d,e])();
+  const twice=(first,second,last)=>{const x=first();return [x,second(),x,last()]}; // four bars where the first comes back
+  switch(level){
+    case 1:return [a()];
+    case 2:return [a(),a()];
+    case 3:return [b()];
+    case 4:return [a(),b()];
+    case 5:return [b(),b()];
+    case 6:return [c()];
+    case 7:return [a(),c()];
+    case 8:return [b(),c()];
+    case 9:return [d()];
+    case 10:return [d(),a()];
+    case 11:return [d(),b()];
+    case 12:return twice(a,a,a);
+    case 13:return twice(a,b,a);
+    case 14:return [a(),c(),b(),c()];
+    case 15:return twice(a,d,a);
+    case 16:return [a(),d(),b(),c()];
+    case 17:return twice(d,b,d);
+    case 18:return [e()];
+    case 19:return [e(),pick([a,b])()];
+    case 20:return twice(a,e,d);
+    default:return [any(),e(),d(),b()];
+  }
 }
 const barPills=b=>`<div class="measure">${b.map(d=>`<i class="beat" style="flex:${d*2} 0 0"></i>`).join("")}</div>`;
 function barNotes(b){
   let o=0,out="";
   b.forEach((d,i)=>{
-    const x=24+o*46,beam=d===.5&&Number.isInteger(o)&&b[i+1]===.5?`<line x1="${x+10}" x2="${x+33}" y1="15" y2="15" stroke-width="7"/>`:"";
-    out+=`<g class="beat nt">${beam}<line x1="${x+10}" x2="${x+10}" y1="57" y2="${d===.5?15:12}" stroke-width="4"/><ellipse cx="${x}" cy="60" rx="11" ry="8" transform="rotate(-20 ${x} 60)" ${d===2?'fill="none" stroke-width="4"':'fill="currentColor" stroke-width="2"'}/></g>`;
+    const x=24+o*46,first=d===.5&&Number.isInteger(o)&&b[i+1]===.5,second=d===.5&&!Number.isInteger(o)&&b[i-1]===.5;
+    const beam=first?`<line x1="${x+8}" x2="${x+31}" y1="15" y2="15" stroke-width="7"/>`:"";
+    const flag=d===.5&&!first&&!second?`<path d="M${x+8} 14q8 6 5 19" fill="none" stroke-width="3.500"/>`:"";
+    const dot=d===1.5||d===3?`<circle cx="${x+15}" cy="56" r="3" fill="currentColor" stroke="none"/>`:"";
+    const stem=d===4?"":`<line x1="${x+8}" x2="${x+8}" y1="57" y2="${d===.5?15:12}" stroke-width="4"/>`;
+    out+=`<g class="beat nt">${beam}${flag}${stem}<ellipse cx="${x}" cy="60" rx="9" ry="6.800" transform="rotate(-20 ${x} 60)" ${d>=2?'fill="none" stroke-width="4"':'fill="currentColor" stroke-width="2"'}/>${dot}</g>`;
     o+=d;
   });
   return `<div class="measure rd"><svg class="mnotes" viewBox="0 0 200 76">${out}</svg><div class="time">${b.map(d=>`<i style="flex:${d} 0 0"><b></b></i>`).join("")}</div></div>`;
