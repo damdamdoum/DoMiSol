@@ -255,7 +255,7 @@ const L={
 };
 const GAMES=[
  {id:"echo",color:"var(--coral)",max:5},{id:"read",color:"#e8590c",max:5},
- {id:"place",color:"var(--violet)",max:5,clef:1},{id:"nameit",color:"var(--sky)",max:5,clef:1},{id:"keys",color:"#2a9d5c",max:6,clef:1},{id:"piano",color:"#d6498f",max:5,clef:1},{id:"songs",color:"#3d5a80",max:18,clef:1}];
+ {id:"place",color:"var(--violet)",max:5,clef:1},{id:"nameit",color:"var(--sky)",max:5,clef:1},{id:"keys",color:"#2a9d5c",max:6,clef:1},{id:"piano",color:"#d6498f",max:5,clef:1},{id:"songs",color:"#3d5a80",max:39,clef:1}];
 /* A note is a "step": 0 = middle DO, 1 = RE above it, -1 = SI below it. base = step drawn at staff position 0. */
 const CLEF={
  g:{cy:222,base:0,lo:0,hi:10,glyph:"&#x1D11E;",pool:[0,1,2,3,4,5,6],kb:0},
@@ -723,7 +723,14 @@ const SONGS=[
  {name:{en:"Mary Had a Little Lamb",sv:"Mary Had a Little Lamb",fr:"Mary Had a Little Lamb",it:"Mary Had a Little Lamb"},bars:["2 1 0 1","2 2 2-","1 1 1-","2 4 4-"]},
  {name:{en:"Au clair de la lune",sv:"Au clair de la lune",fr:"Au clair de la lune",it:"Au clair de la lune"},bars:["0 0 0 1","2- 1-","0 2 1 1","0="]},
  {name:{en:"Ode to Joy",sv:"Till glädjen",fr:"Hymne à la joie",it:"Inno alla gioia"},bars:["2 2 3 4","4 3 2 1","0 0 1 2","2' 1. 1-"]},
- {name:{en:"Jingle Bells",sv:"Bjällerklang",fr:"Vive le vent",it:"Jingle Bells"},bars:["2 2 2-","2 2 2-","2 4 0' 1.","2="]}];
+ {name:{en:"Jingle Bells",sv:"Bjällerklang",fr:"Vive le vent",it:"Jingle Bells"},bars:["2 2 2-","2 2 2-","2 4 0' 1.","2="]},
+ {name:{en:"Hot Cross Buns",sv:"Hot Cross Buns",fr:"Hot Cross Buns",it:"Hot Cross Buns"},bars:["2 1 0-","2 1 0-","0 0 1 1","2 1 0-"]},
+ {name:{en:"Gubben Noak",sv:"Björnen sover",fr:"Gubben Noak",it:"Gubben Noak"},bars:["0 0 0 2","1 1 1 3","2 2 1 1","0="]},
+ {name:{en:"J'ai du bon tabac",sv:"J'ai du bon tabac",fr:"J'ai du bon tabac",it:"J'ai du bon tabac"},bars:["0 1 2 0","1- 1 2","3- 3-","2- 2-"]},
+ {name:{en:"Lightly Row",sv:"Lightly Row",fr:"Lightly Row",it:"Lightly Row"},bars:["4 2 2-","3 1 1-","0 1 2 3","4 4 4-"]},
+ {name:{en:"This Old Man",sv:"This Old Man",fr:"This Old Man",it:"This Old Man"},bars:["4 2 4-","4 2 4-","5 4 3 2","1 2 3-"]},
+ {name:{en:"London Bridge",sv:"London Bridge",fr:"London Bridge",it:"London Bridge"},bars:["4' 5. 4 3","2 3 4-","1 2 3-","2 3 4-"]},
+ {name:{en:"Old MacDonald Had a Farm",sv:"Per Olsson och hans bonnagård",fr:"Dans la ferme de Mathurin",it:"Nella vecchia fattoria"},bars:["4 4 4 1","2 2 1-","6 6 5 5","4="]}];
 const SONG_LEN={"-":2,"=":4,".":.5,"'":1.5};
 function qSongs(){
   const t=T(),g=G,q=g.q,lv=g.level,song=SONGS[Math.floor((lv-1)/3)],stage=(lv-1)%3,shift=g.clef==="f"?-7:0;
